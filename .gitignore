@@ -73,3 +73,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# API Keys & Secrets (Course Requirement A6 - NEVER commit!)
+api_key.txt
+**/api_key.txt
+*.secret
+.env
+.env.*

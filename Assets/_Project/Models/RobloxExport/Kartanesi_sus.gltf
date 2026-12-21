@@ -1,0 +1,777 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "INDEX",
+                          "bufferView":  0,
+                          "componentType":  5125,
+                          "type":  "SCALAR",
+                          "count":  36
+                      },
+                      {
+                          "name":  "POSITION",
+                          "bufferView":  1,
+                          "componentType":  5126,
+                          "type":  "VEC3",
+                          "count":  24,
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ]
+                      },
+                      {
+                          "name":  "NORMAL",
+                          "bufferView":  2,
+                          "componentType":  5126,
+                          "type":  "VEC3",
+                          "count":  24
+                      },
+                      {
+                          "name":  "TEXCOORD_0",
+                          "bufferView":  3,
+                          "componentType":  5126,
+                          "type":  "VEC2",
+                          "count":  24
+                      },
+                      {
+                          "name":  "COLOR_0",
+                          "bufferView":  4,
+                          "componentType":  5121,
+                          "type":  "VEC4",
+                          "normalized":  true,
+                          "count":  24
+                      },
+                      {
+                          "name":  "COLOR_0",
+                          "bufferView":  5,
+                          "componentType":  5121,
+                          "type":  "VEC4",
+                          "normalized":  true,
+                          "count":  24
+                      },
+                      {
+                          "name":  "COLOR_0",
+                          "bufferView":  6,
+                          "componentType":  5121,
+                          "type":  "VEC4",
+                          "normalized":  true,
+                          "count":  24
+                      }
+                  ],
+    "asset":  {
+                  "generator":  "Roblox Export",
+                  "version":  "2.0",
+                  "min_version":  "2.0"
+              },
+    "bufferViews":  [
+                        {
+                            "name":  "INDEX",
+                            "buffer":  0,
+                            "byteLength":  144
+                        },
+                        {
+                            "name":  "POSITION",
+                            "buffer":  1,
+                            "byteLength":  288
+                        },
+                        {
+                            "name":  "NORMAL",
+                            "buffer":  2,
+                            "byteLength":  288
+                        },
+                        {
+                            "name":  "TEXCOORD_0",
+                            "buffer":  3,
+                            "byteLength":  192
+                        },
+                        {
+                            "name":  "COLOR_0",
+                            "buffer":  4,
+                            "byteLength":  96
+                        },
+                        {
+                            "name":  "COLOR_0",
+                            "buffer":  5,
+                            "byteLength":  96
+                        },
+                        {
+                            "name":  "COLOR_0",
+                            "buffer":  6,
+                            "byteLength":  96
+                        }
+                    ],
+    "buffers":  [
+                    {
+                        "name":  "INDEX",
+                        "uri":  "data:application/octet-stream;base64,AAAAAAEAAAACAAAAAgAAAAMAAAAAAAAABAAAAAUAAAAGAAAABgAAAAcAAAAEAAAACAAAAAkAAAAKAAAACgAAAAsAAAAIAAAADAAAAA0AAAAOAAAADgAAAA8AAAAMAAAAEAAAABEAAAASAAAAEgAAABMAAAAQAAAAFAAAABUAAAAWAAAAFgAAABcAAAAUAAAA",
+                        "byteLength":  144
+                    },
+                    {
+                        "name":  "POSITION",
+                        "uri":  "data:application/octet-stream;base64,AAAAPwAAAD8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAC/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAL8AAAC/AAAAvwAAAL8AAAC/",
+                        "byteLength":  288
+                    },
+                    {
+                        "name":  "NORMAL",
+                        "uri":  "data:application/octet-stream;base64,AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAACAvwAAAAAAAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/AAAAAAAAAAAAAIC/",
+                        "byteLength":  288
+                    },
+                    {
+                        "name":  "TEXCOORD_0",
+                        "uri":  "data:application/octet-stream;base64,AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAIA/",
+                        "byteLength":  192
+                    },
+                    {
+                        "name":  "COLOR_0",
+                        "uri":  "data:application/octet-stream;base64,pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//pej//6Xo//+l6P//",
+                        "byteLength":  96
+                    },
+                    {
+                        "name":  "COLOR_0",
+                        "uri":  "data:application/octet-stream;base64,3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//3PT//9z0///c9P//",
+                        "byteLength":  96
+                    },
+                    {
+                        "name":  "COLOR_0",
+                        "uri":  "data:application/octet-stream;base64,9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//9fz///X8///1/P//",
+                        "byteLength":  96
+                    }
+                ],
+    "meshes":  [
+                   {
+                       "name":  "Dal_5_1",
+                       "primitives":  [
+                                          {
+                                              "indices":  0,
+                                              "material":  0,
+                                              "attributes":  {
+                                                                 "POSITION":  1,
+                                                                 "NORMAL":  2,
+                                                                 "TEXCOORD_0":  3,
+                                                                 "COLOR_0":  4
+                                                             }
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Kol_3",
+                       "primitives":  [
+                                          {
+                                              "indices":  0,
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "POSITION":  1,
+                                                                 "NORMAL":  2,
+                                                                 "TEXCOORD_0":  3,
+                                                                 "COLOR_0":  5
+                                                             }
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Merkez_1",
+                       "primitives":  [
+                                          {
+                                              "indices":  0,
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "POSITION":  1,
+                                                                 "NORMAL":  2,
+                                                                 "TEXCOORD_0":  3,
+                                                                 "COLOR_0":  6
+                                                             }
+                                          }
+                                      ]
+                   }
+               ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "baseColorFactor":  [
+                                                                               0.647058845,
+                                                                               0.909803927,
+                                                                               1,
+                                                                               1
+                                                                           ]
+                                                   }
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "baseColorFactor":  [
+                                                                               0.862745106,
+                                                                               0.956862748,
+                                                                               1,
+                                                                               1
+                                                                           ]
+                                                   }
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "baseColorFactor":  [
+                                                                               0.960784316,
+                                                                               0.988235295,
+                                                                               1,
+                                                                               1
+                                                                           ]
+                                                   }
+                      }
+                  ],
+    "nodes":  [
+                  {
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16,
+                                       17
+                                   ],
+                      "name":  "KarTanesiSus",
+                      "translation":  [
+                                          -1895,
+                                          110.899994,
+                                          238
+                                      ],
+                      "rotation":  [
+                                       -0.5,
+                                       0.5,
+                                       -0.5,
+                                       -0.5
+                                   ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Model",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363a"
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_5_1",
+                      "translation":  [
+                                          -2.23510742,
+                                          0,
+                                          5.84661865
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.629320323,
+                                       0,
+                                       0.777146041
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003649",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_6_-1",
+                      "translation":  [
+                                          2.23510742,
+                                          0,
+                                          5.84661865
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.777146041,
+                                       0,
+                                       0.629320323
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000364a",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_4_1",
+                      "translation":  [
+                                          -6.1809082,
+                                          0,
+                                          0.987640381
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.933580399,
+                                       0,
+                                       0.358368009
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003647",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_3_-1",
+                      "translation":  [
+                                          -2.23510742,
+                                          0,
+                                          -5.84661865
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0.629320383,
+                                       0,
+                                       0.777145982
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003644",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  1,
+                      "name":  "Kol_3",
+                      "rotation":  [
+                                       0,
+                                       -0.866025388,
+                                       0,
+                                       -0.49999997
+                                   ],
+                      "scale":  [
+                                    16.3999996,
+                                    1.14750004,
+                                    1.14750004
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363f",
+                                     "Shape":  "Block",
+                                     "Material":  "ice",
+                                     "Color":  "(220, 244, 255)",
+                                     "Transparency":  0.050000011920928958,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_6_1",
+                      "translation":  [
+                                          3.94580078,
+                                          0,
+                                          4.85899353
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.156434506,
+                                       0,
+                                       0.987688303
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000364b",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  2,
+                      "name":  "Merkez_1",
+                      "scale":  [
+                                    2.56500006,
+                                    1.82249999,
+                                    2.56500006
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363b",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(245, 252, 255)",
+                                     "Transparency":  0.07999998331069946,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_4_-1",
+                      "translation":  [
+                                          -6.1809082,
+                                          0,
+                                          -0.987640381
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.933580458,
+                                       0,
+                                       -0.35836792
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003646",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_2_-1",
+                      "translation":  [
+                                          3.94580078,
+                                          0,
+                                          -4.85899353
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0.156434491,
+                                       0,
+                                       0.987688303
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003642",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_5_-1",
+                      "translation":  [
+                                          -3.94580078,
+                                          0,
+                                          4.85899353
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.987688303,
+                                       0,
+                                       0.156434506
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003648",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_3_1",
+                      "translation":  [
+                                          -3.94580078,
+                                          0,
+                                          -4.85899353
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.987688303,
+                                       0,
+                                       -0.156434432
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003645",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_2_1",
+                      "translation":  [
+                                          2.23510742,
+                                          0,
+                                          -5.84661865
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0.777146041,
+                                       0,
+                                       0.629320323
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003643",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_1_1",
+                      "translation":  [
+                                          6.1809082,
+                                          0,
+                                          -0.987640381
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0.35836798,
+                                       0,
+                                       0.933580399
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003641",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  1,
+                      "name":  "Kol_1",
+                      "scale":  [
+                                    16.3999996,
+                                    1.14750004,
+                                    1.14750004
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363d",
+                                     "Shape":  "Block",
+                                     "Material":  "ice",
+                                     "Color":  "(220, 244, 255)",
+                                     "Transparency":  0.050000011920928958,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  1,
+                      "name":  "Kol_2",
+                      "rotation":  [
+                                       0,
+                                       0.5,
+                                       0,
+                                       0.866025388
+                                   ],
+                      "scale":  [
+                                    16.3999996,
+                                    1.14750004,
+                                    1.14750004
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363e",
+                                     "Shape":  "Block",
+                                     "Material":  "ice",
+                                     "Color":  "(220, 244, 255)",
+                                     "Transparency":  0.050000011920928958,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Dal_1_-1",
+                      "translation":  [
+                                          6.1809082,
+                                          0,
+                                          0.987640381
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       -0.35836798,
+                                       0,
+                                       0.933580399
+                                   ],
+                      "scale":  [
+                                    3.44400001,
+                                    0.877499998,
+                                    0.810000002
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-516800003640",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.18000000715255738,
+                                     "Anchored":  true
+                                 }
+                  },
+                  {
+                      "children":  [
+
+                                   ],
+                      "mesh":  0,
+                      "name":  "Merkez_2",
+                      "rotation":  [
+                                       0,
+                                       0.382683426,
+                                       0,
+                                       0.923879564
+                                   ],
+                      "scale":  [
+                                    2.56500006,
+                                    1.82249999,
+                                    2.56500006
+                                ],
+                      "extras":  {
+                                     "RobloxInstanceType":  "Part",
+                                     "RobloxUniqueId":  "2b01224b-bfb2-57c5-0b25-51680000363c",
+                                     "Shape":  "Block",
+                                     "Material":  "neon",
+                                     "Color":  "(165, 232, 255)",
+                                     "Transparency":  0.1499999761581421,
+                                     "Anchored":  true
+                                 }
+                  }
+              ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ]
+                   }
+               ]
+}
