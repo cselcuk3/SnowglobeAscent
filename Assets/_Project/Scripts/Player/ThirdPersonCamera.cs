@@ -56,7 +56,7 @@ namespace SnowglobeAscent
         {
             if (target == null)
             {
-                PlayerController pc = FindFirstObjectByType<PlayerController>();
+                PlayerController pc = FindAnyObjectByType<PlayerController>();
                 if (pc != null) target = pc.transform;
             }
             if (target != null)

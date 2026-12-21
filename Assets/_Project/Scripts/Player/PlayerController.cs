@@ -372,7 +372,7 @@ namespace SnowglobeAscent
             transform.rotation = Quaternion.LookRotation(_dashDirection, Vector3.up);
             OnDash?.Invoke();
 
-            ThirdPersonCamera cam = FindFirstObjectByType<ThirdPersonCamera>();
+            ThirdPersonCamera cam = FindAnyObjectByType<ThirdPersonCamera>();
             cam?.AddShake(0.14f, 0.14f);
         }
 
