@@ -47,6 +47,11 @@ namespace SnowglobeAscent
             Instance = this;
         }
 
+        private void OnEnable()
+        {
+            if (Instance == null) Instance = this;
+        }
+
         private void Start()
         {
             SetState(startInMainMenu ? GameState.MainMenu : GameState.Playing);
@@ -61,7 +66,7 @@ namespace SnowglobeAscent
                 ElapsedTime += Time.deltaTime;
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (GameInput.PausePressedThisFrame())
             {
                 if (CurrentState == GameState.Playing)
                 {

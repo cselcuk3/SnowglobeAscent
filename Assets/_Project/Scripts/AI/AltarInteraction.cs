@@ -66,7 +66,7 @@ namespace SnowglobeAscent
                 OnAltarProximityChanged?.Invoke(this, _playerInRange);
             }
 
-            if (_playerInRange && Input.GetKeyDown(KeyCode.F))
+            if (_playerInRange && GameInput.InteractPressedThisFrame())
             {
                 OpenAltarModal();
             }

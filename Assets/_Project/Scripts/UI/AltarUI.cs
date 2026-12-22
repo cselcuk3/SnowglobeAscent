@@ -115,7 +115,7 @@ namespace SnowglobeAscent
 
             if (modalPanel != null && modalPanel.activeSelf && !_isRequestInFlight)
             {
-                if (Input.GetKeyDown(KeyCode.Return) && wishInputField != null && wishInputField.isFocused)
+                if (GameInput.SubmitPressedThisFrame() && wishInputField != null && wishInputField.isFocused)
                 {
                     OnOfferClicked();
                 }
@@ -214,7 +214,9 @@ namespace SnowglobeAscent
 
         public async System.Threading.Tasks.Task SubmitWishAsync(string wish)
         {
-            if (LLMClient.Instance == null || WorldPactManager.Instance == null) return;
+            var llm = LLMClient.Instance ?? FindAnyObjectByType<LLMClient>();
+            var pm = WorldPactManager.Instance ?? FindAnyObjectByType<WorldPactManager>();
+            if (llm == null || pm == null) return;
 
             _isRequestInFlight = true;
             if (offerButton != null) offerButton.interactable = false;
@@ -224,16 +226,17 @@ namespace SnowglobeAscent
                 waitingStatusText.text = "The Spirit reshapes the globe...";
             }
 
+            var gm = GameManager.Instance ?? FindAnyObjectByType<GameManager>();
             var ctx = new SessionContext
             {
-                deathCount = GameManager.Instance != null ? GameManager.Instance.DeathCount : 0,
-                crystalsCollected = GameManager.Instance != null ? GameManager.Instance.CrystalsCollected : 0,
-                totalCrystals = GameManager.Instance != null ? GameManager.Instance.TotalCrystals : 3,
-                lastPactName = WorldPactManager.Instance.HasActivePact ? WorldPactManager.Instance.ActivePact.pactName : "None",
+                deathCount = gm != null ? gm.DeathCount : 0,
+                crystalsCollected = gm != null ? gm.CrystalsCollected : 0,
+                totalCrystals = gm != null ? gm.TotalCrystals : 3,
+                lastPactName = pm.HasActivePact ? pm.ActivePact.pactName : "None",
                 altarName = _currentAltar != null ? _currentAltar.AltarName : "Blessing Altar"
             };
 
-            var (validation, metrics) = await LLMClient.Instance.RequestPactAsync(wish, ctx);
+            var (validation, metrics) = await llm.RequestPactAsync(wish, ctx);
 
             _isRequestInFlight = false;
             if (offerButton != null) offerButton.interactable = true;
@@ -250,7 +253,7 @@ namespace SnowglobeAscent
             }
 
             var pact = validation.sanitizedPact;
-            WorldPactManager.Instance.ApplyPact(pact);
+            pm.ApplyPact(pact);
 
             if (validation.isForbidden)
             {

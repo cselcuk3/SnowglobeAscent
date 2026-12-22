@@ -209,15 +209,13 @@ namespace SnowglobeAscent
                 }
             }
 
-            // 2. Read Input
-            float moveX = Input.GetAxisRaw("Horizontal");
-            float moveZ = Input.GetAxisRaw("Vertical");
-            Vector3 rawInput = new Vector3(moveX, 0f, moveZ);
-            if (rawInput.sqrMagnitude > 1f) rawInput.Normalize();
+            // 2. Read Input (Unity 6 New Input System via GameInput)
+            Vector2 move2D = GameInput.GetMoveVector();
+            Vector3 rawInput = new Vector3(move2D.x, 0f, move2D.y);
 
             Vector3 moveDir = GetCameraRelativeDirection(rawInput);
 
-            if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.Space))
+            if (GameInput.JumpPressedThisFrame())
             {
                 _jumpBufferTimer = jumpBufferTime;
             }
@@ -226,8 +224,7 @@ namespace SnowglobeAscent
                 _jumpBufferTimer -= dt;
             }
 
-            bool dashPressed = Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) || Input.GetKeyDown(KeyCode.E);
-            if (dashPressed && dashEnabled && _dashCooldownTimer <= 0f && !_isDashing)
+            if (GameInput.DashPressedThisFrame() && dashEnabled && _dashCooldownTimer <= 0f && !_isDashing)
             {
                 StartDash(moveDir);
             }

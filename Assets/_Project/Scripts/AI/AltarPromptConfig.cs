@@ -3,7 +3,7 @@ namespace SnowglobeAscent
 {
     public static class AltarPromptConfig
     {
-        public const string GeminiModel = "gemini-2.5-flash";
+        public const string GeminiModel = "gemini-3.5-flash-lite";
         public const string OpenAIModel = "gpt-4o-mini";
 
         public static string BuildSystemPrompt()

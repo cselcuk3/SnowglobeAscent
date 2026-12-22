@@ -122,11 +122,12 @@ namespace SnowglobeAscent
 
             if (state == GameState.Playing)
             {
-                _yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-                _pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
+                Vector2 lookDelta = GameInput.GetMouseDelta();
+                _yaw += lookDelta.x * mouseSensitivity;
+                _pitch -= lookDelta.y * mouseSensitivity;
                 _pitch = Mathf.Clamp(_pitch, minPitch, maxPitch);
 
-                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                float scroll = GameInput.GetMouseScrollY();
                 if (Mathf.Abs(scroll) > 0.001f)
                 {
                     distance = Mathf.Clamp(distance - scroll * 4f, minDistance, maxDistance);

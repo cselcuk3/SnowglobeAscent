@@ -39,6 +39,11 @@ namespace SnowglobeAscent
             _domeMpb = new MaterialPropertyBlock();
         }
 
+        private void OnEnable()
+        {
+            if (Instance == null) Instance = this;
+        }
+
         private void Start()
         {
             if (player == null) player = FindAnyObjectByType<PlayerController>();

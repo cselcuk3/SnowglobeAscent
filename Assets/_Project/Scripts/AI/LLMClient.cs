@@ -15,7 +15,7 @@ namespace SnowglobeAscent
         public static LLMClient Instance { get; private set; }
 
         [Header("Network Settings (A5)")]
-        [SerializeField] private int timeoutSeconds = 6;
+        [SerializeField] private int timeoutSeconds = 10;
 
         // Session A7 Metrics
         public int TotalRequests { get; private set; }
@@ -42,6 +42,12 @@ namespace SnowglobeAscent
             }
             Instance = this;
             LoadExternalApiKey();
+        }
+
+        private void OnEnable()
+        {
+            if (Instance == null) Instance = this;
+            if (string.IsNullOrWhiteSpace(_apiKey)) LoadExternalApiKey();
         }
 
         public void ReloadApiKey()

@@ -202,7 +202,7 @@ namespace SnowglobeAscent
                     timerText.text = $"Time: {mins:00}:{secs:00}";
                 }
 
-                if (Input.GetKeyDown(KeyCode.H) && controlsHintBox != null)
+                if (GameInput.ToggleHelpPressedThisFrame() && controlsHintBox != null)
                 {
                     _showControlsHint = !_showControlsHint;
                     controlsHintBox.SetActive(_showControlsHint);

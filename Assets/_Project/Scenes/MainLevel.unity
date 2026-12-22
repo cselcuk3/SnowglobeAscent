@@ -7904,7 +7904,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96b7cbac45eb9774a8a535d41eafc5c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.LLMClient
-  timeoutSeconds: 6
+  timeoutSeconds: 10
 --- !u!114 &458797832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26459,7 +26459,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>DEVELOPER</b>\n  \u2022  C. Selcuk (cselcuk3) \u2014 Solo Project: Game Design, Kishotenketsu Level Design, Gameplay & AI Integration\n  \u2022  Course: Game Studio \u2014 AI in Game Development (Final Project, 2026)\n\n<b>AI TOOLS & RUNTIME AI MODEL</b>\n  \u2022  Runtime Cloud LLM: Google Gemini 2.5 Flash / OpenAI gpt-4o-mini (Cloud HTTPS via external api_key.txt; API Terms of Service; validated by C# PactValidator with full Offline Spirit Mode fallback)\n  \u2022  Development Assistant: Antigravity (Gemini) \u2014 Assisted C# scripting (credited at top of each script), URP shaders, and Unity MCP scene tooling\n\n<b>ENGINE, PACKAGES & THIRD-PARTY ASSETS</b>\n  \u2022  Unity 6.7 LTS (URP 17, Cinemachine, ProBuilder, Input System, uGUI/TextMeshPro) \u2014 Unity Companion Licence\n  \u2022  Unity glTFast \u2014 Apache-2.0 Licence\n  \u2022  Winter Sky Panorama Texture \u2014 Poly Haven (CC0 1.0 Public Domain)\n  \u2022  Winter_Tree & Glowing Snowflake (Kartanesi_sus) Meshes \u2014 Custom Project Exports\n  \u2022  Procedural Synthesized Winter & UI Audio Clips \u2014 Original / CC0 1.0 (upgradeable via AudioManager slots)"
+  m_text: "<b>DEVELOPER</b>\n  \u2022  C. Selcuk (cselcuk3) \u2014 Solo Project: Game Design, Kishotenketsu Level Design, Gameplay & AI Integration\n  \u2022  Course: Game Studio \u2014 AI in Game Development (Final Project, 2026)\n\n<b>AI TOOLS & RUNTIME AI MODEL</b>\n  \u2022  Runtime Cloud LLM: Google Gemini 3.5 Flash-Lite / OpenAI gpt-4o-mini (Cloud HTTPS via external api_key.txt; API Terms of Service; validated by C# PactValidator with full Offline Spirit Mode fallback)\n  \u2022  Development Assistant: Antigravity (Gemini) \u2014 Assisted C# scripting (credited at top of each script), URP shaders, and Unity MCP scene tooling\n\n<b>ENGINE, PACKAGES & THIRD-PARTY ASSETS</b>\n  \u2022  Unity 6.7 LTS (URP 17, Cinemachine, ProBuilder, Input System, uGUI/TextMeshPro) \u2014 Unity Companion Licence\n  \u2022  Unity glTFast \u2014 Apache-2.0 Licence\n  \u2022  Winter Sky Panorama Texture \u2014 Poly Haven (CC0 1.0 Public Domain)\n  \u2022  Winter_Tree & Glowing Snowflake (Kartanesi_sus) Meshes \u2014 Custom Project Exports\n  \u2022  Procedural Synthesized Winter & UI Audio Clips \u2014 Original / CC0 1.0 (upgradeable via AudioManager slots)"
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -25,7 +25,7 @@
 
 ## 2. Runtime AI Feature (`A1–A7`)
 
-* **Model & Mode:** Cloud LLM via async HTTPS `UnityWebRequest` (`6s` timeout, non-blocking waiting UI — `A5`). Auto-detects **Google Gemini (`gemini-2.5-flash`)** or **OpenAI (`gpt-4o-mini`)** from external `api_key.txt` (`A6`, ignored in `.gitignore`).
+* **Model & Mode:** Cloud LLM via async HTTPS `UnityWebRequest` (`10s` timeout, non-blocking waiting UI — `A5`). Auto-detects **Google Gemini (`gemini-3.5-flash-lite`)** or **OpenAI (`gpt-4o-mini`)** from external `api_key.txt` (`A6`, ignored in `.gitignore`).
 * **Parametric World Engine (`A1`, `A2`):** Players type any natural-language wish (English or Turkish). The model proposes 18 continuous physics, obstacle, and weather parameters (`playerScale`, `moveSpeedMult`, `jumpMult`, `extraAirJumps`, `gravityMult`, `dashEnabled`, `dashPowerMult`, `groundFrictionMult`, `bounciness`, `obstacleSpeedMult`, `jumpPadMult`, `spawnIceBridge`, `crumbleDelaySec`, `windForceMult`, `fogDensity`, `snowIntensity`, `globeShakeInterval`, `skyTintHex`).
 * **Code Decides (`A4`):** `PactValidator.cs` strips markdown fences, parses JSON safely, enforces **5 Forbidden Laws** (no teleporting/instant win, no deleting obstacles/locks, no invincibility, no zero-curse freebies, no engine-breaking values), clamps every number to playable bounds, and computes a C# **Blessing vs. Curse Trade-Off Budget** that automatically injects balanced curses against prompt injection.
 * **Offline Fallback (`A3`):** Missing key, offline status, timeout, or bad JSON switches smoothly to **Offline Spirit Mode** with 3 handcrafted parametric pacts plus a `Reset Active Pact` button to prevent soft-locks.
