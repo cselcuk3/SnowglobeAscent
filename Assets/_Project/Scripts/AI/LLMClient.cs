@@ -203,7 +203,7 @@ namespace SnowglobeAscent
                 // Pricing estimate (Gemini 2.5 Flash / gpt-4o-mini ~$0.15/1M input, $0.60/1M output)
                 double costUsd = (promptTokens * 0.00000015) + (respTokens * 0.00000060);
 
-                PactValidationResult validation = PactValidator.ValidateAndSanitize(modelText, playerRequest);
+                PactValidationResult validation = PactValidator.ValidateAndSanitize(modelText, playerRequest, ctx.coinsBet);
                 if (!validation.isValid)
                 {
                     FallbackCount++;

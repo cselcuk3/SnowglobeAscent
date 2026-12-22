@@ -138,6 +138,8 @@ namespace SnowglobeAscent
         public int deathCount;
         public int crystalsCollected;
         public int totalCrystals;
+        public int coinsBet;
+        public int coinsRemainingAfterBet;
         public string lastPactName;
         public string altarName;
     }

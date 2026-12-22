@@ -21,6 +21,7 @@ namespace SnowglobeAscent
 
         [Header("HUD Elements")]
         [SerializeField] private TMP_Text crystalsText;
+        [SerializeField] private TMP_Text coinsText;
         [SerializeField] private TMP_Text deathsText;
         [SerializeField] private TMP_Text timerText;
         [SerializeField] private GameObject controlsHintBox;
@@ -66,6 +67,11 @@ namespace SnowglobeAscent
             healthFillImage = hpFill;
             healthLabelText = hpLabel;
             damageFlashImage = dmgFlash;
+        }
+
+        public void WireCoinsText(TMP_Text coinsTxt)
+        {
+            coinsText = coinsTxt;
         }
 
         public void WireReferences(
@@ -158,11 +164,13 @@ namespace SnowglobeAscent
             {
                 GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
                 GameManager.Instance.OnCrystalCountChanged += HandleCrystalChanged;
+                GameManager.Instance.OnCoinsChanged += HandleCoinsChanged;
                 GameManager.Instance.OnDeathCountChanged += HandleDeathChanged;
                 GameManager.Instance.OnToastMessage += ShowToast;
 
                 HandleGameStateChanged(GameManager.Instance.CurrentState);
                 HandleCrystalChanged(GameManager.Instance.CrystalsCollected, GameManager.Instance.TotalCrystals);
+                HandleCoinsChanged(GameManager.Instance.FrostCoins, GameManager.Instance.CoinsCollectedTotal);
                 HandleDeathChanged(GameManager.Instance.DeathCount);
             }
 
@@ -204,6 +212,7 @@ namespace SnowglobeAscent
             {
                 GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
                 GameManager.Instance.OnCrystalCountChanged -= HandleCrystalChanged;
+                GameManager.Instance.OnCoinsChanged -= HandleCoinsChanged;
                 GameManager.Instance.OnDeathCountChanged -= HandleDeathChanged;
                 GameManager.Instance.OnToastMessage -= ShowToast;
             }
@@ -341,6 +350,15 @@ namespace SnowglobeAscent
             {
                 string col = have >= total ? "#00E5FF" : "#FFFFFF";
                 crystalsText.text = $"<color={col}>Frost Crystals: {have} / {total}</color>";
+            }
+        }
+
+        private void HandleCoinsChanged(int wallet, int foundTotal)
+        {
+            if (coinsText != null)
+            {
+                int total = GameManager.Instance != null ? GameManager.Instance.TotalCoinsInLevel : 18;
+                coinsText.text = $"Frost Coins: <b>{wallet}</b>  <size=14>({foundTotal}/{total} Found)</size>";
             }
         }
 

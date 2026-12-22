@@ -27,6 +27,11 @@ namespace SnowglobeAscent
         [SerializeField] private Button resetPactButton;
         [SerializeField] private Button closeButton;
 
+        [Header("Coin Wager Controls")]
+        [SerializeField] private TMP_Text wagerDisplayText;
+        [SerializeField] private Button wagerMinusButton;
+        [SerializeField] private Button wagerPlusButton;
+
         [Header("Offline Spirit Mode Fallback (A3)")]
         [SerializeField] private GameObject offlineFallbackPanel;
         [SerializeField] private TMP_Text offlineBannerText;
@@ -37,6 +42,14 @@ namespace SnowglobeAscent
         private AltarInteraction _currentAltar;
         private bool _isRequestInFlight;
         private float _spinnerTimer;
+        private int _currentWager = 2;
+
+        public void WireWagerControls(TMP_Text display, Button minusBtn, Button plusBtn)
+        {
+            wagerDisplayText = display;
+            wagerMinusButton = minusBtn;
+            wagerPlusButton = plusBtn;
+        }
 
         public void WireReferences(
             GameObject modal, GameObject promptPanel, TMP_Text promptText,
@@ -68,10 +81,12 @@ namespace SnowglobeAscent
             if (offerButton != null) offerButton.onClick.AddListener(OnOfferClicked);
             if (resetPactButton != null) resetPactButton.onClick.AddListener(OnResetPactClicked);
             if (closeButton != null) closeButton.onClick.AddListener(CloseModal);
+            if (wagerMinusButton != null) wagerMinusButton.onClick.AddListener(() => AdjustWager(-1));
+            if (wagerPlusButton != null) wagerPlusButton.onClick.AddListener(() => AdjustWager(1));
 
-            if (presetLunarButton != null) presetLunarButton.onClick.AddListener(() => ApplyOfflinePreset(PactPayload.CreatePresetLunarEclipse()));
-            if (presetFrozenButton != null) presetFrozenButton.onClick.AddListener(() => ApplyOfflinePreset(PactPayload.CreatePresetFrozenGears()));
-            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => ApplyOfflinePreset(PactPayload.CreatePresetSkyWalker()));
+            if (presetLunarButton != null) presetLunarButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetLunarEclipse(), 2));
+            if (presetFrozenButton != null) presetFrozenButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetFrozenGears(), 3));
+            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetSkyWalker(), 5));
         }
 
         private void OnEnable()
@@ -187,6 +202,35 @@ namespace SnowglobeAscent
                 wishInputField.text = string.Empty;
                 wishInputField.ActivateInputField();
             }
+
+            int wallet = GameManager.Instance != null ? GameManager.Instance.FrostCoins : 0;
+            _currentWager = Mathf.Clamp(wallet >= 2 ? 2 : wallet, 0, wallet);
+            RefreshWagerUI();
+        }
+
+        private void AdjustWager(int delta)
+        {
+            OnAltarButtonClicked?.Invoke();
+            int wallet = GameManager.Instance != null ? GameManager.Instance.FrostCoins : 0;
+            _currentWager = Mathf.Clamp(_currentWager + delta, 0, Mathf.Max(0, wallet));
+            RefreshWagerUI();
+        }
+
+        private void RefreshWagerUI()
+        {
+            int wallet = GameManager.Instance != null ? GameManager.Instance.FrostCoins : 0;
+            if (_currentWager > wallet) _currentWager = wallet;
+
+            string tierLabel = _currentWager <= 0 ? "<color=#FF8A80>Pauper (Tiny Blessing / Harsh Curse)</color>" :
+                               _currentWager <= 2 ? "<color=#FFD54F>Bronze (Modest Single Blessing)</color>" :
+                               _currentWager <= 5 ? "<color=#80DEEA>Silver (Strong Blessing / Mild Curse)</color>" :
+                                                    "<color=#69F0AE>Golden Sovereign (Mythic Blessing / Light Curse)</color>";
+            if (wagerDisplayText != null)
+            {
+                wagerDisplayText.text = $"Wager: <b>{_currentWager}</b> / {wallet} Coins  —  {tierLabel}";
+            }
+            if (wagerMinusButton != null) wagerMinusButton.interactable = _currentWager > 0;
+            if (wagerPlusButton != null) wagerPlusButton.interactable = _currentWager < wallet;
         }
 
         public void CloseModal()
@@ -227,11 +271,16 @@ namespace SnowglobeAscent
             }
 
             var gm = GameManager.Instance ?? FindAnyObjectByType<GameManager>();
+            int wallet = gm != null ? gm.FrostCoins : 0;
+            int wagerToSpend = Mathf.Clamp(_currentWager, 0, wallet);
+
             var ctx = new SessionContext
             {
                 deathCount = gm != null ? gm.DeathCount : 0,
                 crystalsCollected = gm != null ? gm.CrystalsCollected : 0,
                 totalCrystals = gm != null ? gm.TotalCrystals : 3,
+                coinsBet = wagerToSpend,
+                coinsRemainingAfterBet = Mathf.Max(0, wallet - wagerToSpend),
                 lastPactName = pm.HasActivePact ? pm.ActivePact.pactName : "None",
                 altarName = _currentAltar != null ? _currentAltar.AltarName : "Blessing Altar"
             };
@@ -247,12 +296,18 @@ namespace SnowglobeAscent
                 SetOfflinePanelVisible(true, $"Offline Spirit Mode ({metrics.errorReason}) — Choose a Parametric Pact:");
                 if (spiritResultText != null)
                 {
-                    spiritResultText.text = "<color=#FFD54F>The distant Spirit could not be reached. Select one of the 3 Offline Spirit Pacts below to reshape the Snowglobe!</color>";
+                    spiritResultText.text = "<color=#FFD54F>The distant Spirit could not be reached. Select one of the Offline Spirit Pacts below (Coins were NOT spent).</color>";
                 }
                 return;
             }
 
             var pact = validation.sanitizedPact;
+
+            if (!validation.isForbidden && wagerToSpend > 0 && gm != null)
+            {
+                gm.TrySpendCoins(wagerToSpend);
+            }
+            RefreshWagerUI();
             pm.ApplyPact(pact);
 
             if (validation.isForbidden)
@@ -268,12 +323,29 @@ namespace SnowglobeAscent
                 if (spiritResultText != null)
                 {
                     spiritResultText.text =
-                        $"<b>{pact.pactName}</b>{budgetTag} ({metrics.latencyMs} ms)\n" +
+                        $"<b>{pact.pactName}</b> ({wagerToSpend} Coins){budgetTag} · {metrics.latencyMs} ms\n" +
                         $"<i>\"{pact.spiritReply}\"</i>\n" +
                         $"<color=#00E5FF>Blessing:</color> {pact.blessingSummary}\n" +
                         $"<color=#FF6E6E>Curse:</color> {pact.curseSummary}";
                 }
             }
+        }
+
+        private void TryApplyOfflinePreset(PactPayload preset, int coinCost)
+        {
+            OnAltarButtonClicked?.Invoke();
+            var gm = GameManager.Instance ?? FindAnyObjectByType<GameManager>();
+            if (gm != null && coinCost > 0 && !gm.TrySpendCoins(coinCost))
+            {
+                if (spiritResultText != null)
+                {
+                    spiritResultText.text = $"<color=#FF8A80>Not enough Frost Coins! <b>{preset.pactName}</b> requires <b>{coinCost} Coins</b> (You have {gm.FrostCoins}). Explore hidden paths or restart run to spend wisely!</color>";
+                }
+                RefreshWagerUI();
+                return;
+            }
+            RefreshWagerUI();
+            ApplyOfflinePreset(preset);
         }
 
         public void ApplyOfflinePreset(PactPayload preset)

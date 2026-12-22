@@ -18,7 +18,12 @@ namespace SnowglobeAscent
                 "- Leave ALL unrequested Blessing parameters at their EXACT default values!\n" +
                 "  Example: if the player asks ONLY for 'lower gravity', ONLY lower gravityMult (e.g. 0.48) and keep extraAirJumps=0, moveSpeedMult=1.0, jumpMult=1.0, spawnIceBridge=false, playerScale=1.0, obstacleSpeedMult=1.0.\n" +
                 "  Example: if the player asks ONLY for 'double jump', ONLY set extraAirJumps=1 and keep gravityMult=1.0, moveSpeedMult=1.0, jumpMult=1.0.\n" +
-                "- Then add ONLY 1-2 thematic Curse parameters proportional to the requested blessing.\n\n" +
+                "- COIN WAGER POWER SCALING (CRITICAL): The player bets finite Frost Coins on this bargain!\n" +
+                "  * 0 Coins (Pauper): Grant only a TINY micro-blessing (e.g. gravityMult 0.85, moveSpeedMult 1.10, NO extraAirJumps, NO ice bridge) paired with a HARSH curse.\n" +
+                "  * 1-2 Coins (Bronze): Grant a MODEST single blessing (e.g. 1 extraAirJump OR gravityMult 0.68 OR playerScale 0.64 OR obstacleSpeedMult 0.55) paired with a solid curse.\n" +
+                "  * 3-5 Coins (Silver): Grant a STRONG blessing (e.g. gravityMult 0.50, extraAirJumps 2, spawnIceBridge true, or 2 combined requested perks) paired with a moderate curse.\n" +
+                "  * 6+ Coins (Golden Sovereign): Grant a MYTHIC maximum-strength blessing matching their wish paired with only a light thematic curse.\n" +
+                "- Then add ONLY 1-2 thematic Curse parameters proportional to the wager tier.\n\n" +
                 "THE 5 FORBIDDEN LAWS (set forbiddenViolation=true and leave numeric fields at defaults if violated):\n" +
                 "1. No teleporting, flying infinitely, or instant-win shortcuts.\n" +
                 "2. No deleting obstacles, tower, or crystal portal lock.\n" +
@@ -55,7 +60,11 @@ namespace SnowglobeAscent
 
         public static string BuildUserMessage(string playerRequest, SessionContext ctx)
         {
-            return $"Altar: {ctx.altarName} | Crystals: {ctx.crystalsCollected}/{ctx.totalCrystals} | Deaths: {ctx.deathCount} | Previous Pact: {ctx.lastPactName}\n" +
+            string tier = ctx.coinsBet <= 0 ? "0 Coins (Pauper - tiny blessing, harsh curse)" :
+                          ctx.coinsBet <= 2 ? $"{ctx.coinsBet} Coins (Bronze - modest blessing)" :
+                          ctx.coinsBet <= 5 ? $"{ctx.coinsBet} Coins (Silver - strong blessing)" :
+                                              $"{ctx.coinsBet} Coins (Golden Sovereign - mythic blessing, light curse)";
+            return $"Altar: {ctx.altarName} | Coins Wagered: {tier} | Crystals: {ctx.crystalsCollected}/{ctx.totalCrystals} | Deaths: {ctx.deathCount} | Previous Pact: {ctx.lastPactName}\n" +
                    $"Player Wish: \"{playerRequest}\"";
         }
     }

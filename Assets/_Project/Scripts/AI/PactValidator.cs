@@ -37,7 +37,7 @@ namespace SnowglobeAscent
             return false;
         }
 
-        public static PactValidationResult ValidateAndSanitize(string rawJson, string rawPlayerRequest)
+        public static PactValidationResult ValidateAndSanitize(string rawJson, string rawPlayerRequest, int coinsBet = 2)
         {
             var res = new PactValidationResult();
 
@@ -130,30 +130,70 @@ namespace SnowglobeAscent
                 p.skyTintHex = "#9EC8F0";
             }
 
-            // 5. Compute Blessing vs Curse Budget (Forbidden Law #4: Anti-Prompt-Injection Trade-Off)
+            // 5. Enforce Coin Wager Power Cap & Blessing/Curse Budget (A4: Code Decides!)
+            //    More coins wagered = higher allowed Blessing ceiling & lighter Curse tax!
+            float maxBlessingBudget;
+            float requiredCurseRatio;
+            if (coinsBet <= 0)
+            {
+                maxBlessingBudget = 0.55f;
+                requiredCurseRatio = 0.85f;
+                // 0-coin pauper wager cannot unlock high-tier secrets like Ice Bridge or multi-air-jumps
+                p.spawnIceBridge = false;
+                p.extraAirJumps = 0;
+            }
+            else if (coinsBet <= 2)
+            {
+                maxBlessingBudget = 1.25f;
+                requiredCurseRatio = 0.55f;
+                if (p.extraAirJumps > 1) p.extraAirJumps = 1;
+                if (coinsBet < 2) p.spawnIceBridge = false;
+            }
+            else if (coinsBet <= 5)
+            {
+                maxBlessingBudget = 2.15f;
+                requiredCurseRatio = 0.42f;
+                if (p.extraAirJumps > 2) p.extraAirJumps = 2;
+            }
+            else
+            {
+                maxBlessingBudget = 3.60f;
+                requiredCurseRatio = 0.30f;
+            }
+
             float blessingScore = ComputeBlessingScore(p);
+            if (blessingScore > maxBlessingBudget && blessingScore > 0.01f)
+            {
+                float ratio = Mathf.Clamp(maxBlessingBudget / blessingScore, 0.25f, 1.0f);
+                if (p.moveSpeedMult > 1.0f) p.moveSpeedMult = Mathf.Lerp(1.0f, p.moveSpeedMult, ratio);
+                if (p.jumpMult > 1.0f) p.jumpMult = Mathf.Lerp(1.0f, p.jumpMult, ratio);
+                if (p.gravityMult < 1.0f) p.gravityMult = Mathf.Lerp(1.0f, p.gravityMult, ratio);
+                if (Mathf.Abs(p.obstacleSpeedMult) < 1.0f) p.obstacleSpeedMult = Mathf.Lerp(1.0f, p.obstacleSpeedMult, ratio);
+                if (p.dashPowerMult > 1.0f) p.dashPowerMult = Mathf.Lerp(1.0f, p.dashPowerMult, ratio);
+                blessingScore = ComputeBlessingScore(p);
+            }
+
             float curseScore = ComputeCurseScore(p);
 
-            if (blessingScore > 0.30f && curseScore < blessingScore * 0.50f)
+            if (blessingScore > 0.25f && curseScore < blessingScore * requiredCurseRatio)
             {
                 res.curseAutoInjected = true;
-                // Automatically inject balanced thematic curses in C# so freebies are impossible!
-                if (p.fogDensity < 0.032f) p.fogDensity = 0.034f;
-                if (p.snowIntensity < 2.8f) p.snowIntensity = 3.2f;
-                if (p.globeShakeInterval <= 0.1f) p.globeShakeInterval = 9.0f;
-                if (blessingScore > 1.2f && p.groundFrictionMult > 0.35f) p.groundFrictionMult = 0.28f;
+                if (p.fogDensity < 0.032f) p.fogDensity = coinsBet <= 0 ? 0.048f : 0.034f;
+                if (p.snowIntensity < 2.8f) p.snowIntensity = coinsBet <= 0 ? 4.2f : 3.2f;
+                if (p.globeShakeInterval <= 0.1f) p.globeShakeInterval = coinsBet <= 0 ? 7.0f : 9.5f;
+                if ((blessingScore > 1.2f || coinsBet <= 0) && p.groundFrictionMult > 0.35f) p.groundFrictionMult = 0.28f;
 
                 curseScore = ComputeCurseScore(p);
                 p.curseSummary = Truncate(
                     (string.IsNullOrWhiteSpace(p.curseSummary) || p.curseSummary.ToLowerInvariant().Contains("none"))
                     ? "Auto-Curse: Blizzard Fog, Tremors & Slick Ice"
                     : p.curseSummary + " + Frost Tax", 90);
-                p.spiritReply = Truncate(p.spiritReply + " (The Glass demands its price!)", 220);
-                res.validationNotes = "C# Balance Budget enforced counter-curse against low-curse output.";
+                p.spiritReply = Truncate(p.spiritReply + " (The Glass weighs your coins!)", 220);
+                res.validationNotes = $"C# Wager/Balance Budget applied ({coinsBet} coins).";
             }
             else
             {
-                res.validationNotes = "Validated cleanly within bounds and trade-off budget.";
+                res.validationNotes = $"Validated cleanly within {coinsBet}-coin wager tier.";
             }
 
             // Cap strings cleanly

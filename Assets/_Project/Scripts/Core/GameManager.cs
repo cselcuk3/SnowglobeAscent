@@ -21,10 +21,14 @@ namespace SnowglobeAscent
         [Header("Flow Settings")]
         [SerializeField] private bool startInMainMenu = false;
         [SerializeField] private int totalCrystals = 3;
+        [SerializeField] private int totalCoinsInLevel = 18;
 
         public GameState CurrentState { get; private set; } = GameState.Playing;
         public int CrystalsCollected { get; private set; }
         public int TotalCrystals => totalCrystals;
+        public int FrostCoins { get; private set; }
+        public int CoinsCollectedTotal { get; private set; }
+        public int TotalCoinsInLevel => totalCoinsInLevel;
         public int DeathCount { get; private set; }
         public int PactsMade { get; private set; }
         public float ElapsedTime { get; private set; }
@@ -32,6 +36,7 @@ namespace SnowglobeAscent
 
         public event Action<GameState> OnGameStateChanged;
         public event Action<int, int> OnCrystalCountChanged;
+        public event Action<int, int> OnCoinsChanged;
         public event Action<int> OnDeathCountChanged;
         public event Action<int> OnPactCountChanged;
         public event Action OnPortalUnlocked;
@@ -56,6 +61,7 @@ namespace SnowglobeAscent
         {
             SetState(startInMainMenu ? GameState.MainMenu : GameState.Playing);
             OnCrystalCountChanged?.Invoke(CrystalsCollected, totalCrystals);
+            OnCoinsChanged?.Invoke(FrostCoins, CoinsCollectedTotal);
             OnDeathCountChanged?.Invoke(DeathCount);
         }
 
@@ -149,6 +155,24 @@ namespace SnowglobeAscent
         {
             DeathCount++;
             OnDeathCountChanged?.Invoke(DeathCount);
+        }
+
+        public void AddCoins(int amount)
+        {
+            if (amount <= 0) return;
+            FrostCoins += amount;
+            CoinsCollectedTotal += amount;
+            OnCoinsChanged?.Invoke(FrostCoins, CoinsCollectedTotal);
+            ShowToast($"+{amount} Frost Coin (Wallet: {FrostCoins} | Found: {CoinsCollectedTotal}/{totalCoinsInLevel})");
+        }
+
+        public bool TrySpendCoins(int amount)
+        {
+            if (amount <= 0) return true;
+            if (FrostCoins < amount) return false;
+            FrostCoins -= amount;
+            OnCoinsChanged?.Invoke(FrostCoins, CoinsCollectedTotal);
+            return true;
         }
 
         public void RegisterPact()
