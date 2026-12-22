@@ -126,6 +126,10 @@ namespace SnowglobeAscent
             playerScale = clamped;
             _appliedScale = clamped;
             transform.localScale = Vector3.one * clamped;
+            if (_cc != null)
+            {
+                _cc.skinWidth = Mathf.Clamp(0.05f * clamped, 0.02f, 0.08f);
+            }
 
             if (growing && _cc != null && _cc.enabled)
             {
