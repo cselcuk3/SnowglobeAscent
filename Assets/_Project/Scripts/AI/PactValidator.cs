@@ -138,9 +138,10 @@ namespace SnowglobeAscent
             {
                 maxBlessingBudget = 0.55f;
                 requiredCurseRatio = 0.85f;
-                // 0-coin pauper wager cannot unlock high-tier secrets like Ice Bridge or multi-air-jumps
+                // 0-coin pauper wager cannot unlock high-tier secrets (Ice Bridge, Air Jumps, or full Shrink)
                 p.spawnIceBridge = false;
                 p.extraAirJumps = 0;
+                if (p.playerScale < 0.78f) p.playerScale = 0.78f;
             }
             else if (coinsBet <= 2)
             {
