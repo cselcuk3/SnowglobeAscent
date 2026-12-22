@@ -23,15 +23,15 @@ namespace SnowglobeAscent
         [SerializeField] private LayerMask collisionMask = ~0;
 
         [Header("Exterior Snowglobe Orbit (Main Menu & Victory)")]
-        [SerializeField] private Vector3 snowglobeCenter = new Vector3(0f, 16f, 0f);
-        [SerializeField] private float exteriorRadius = 74f;
-        [SerializeField] private float exteriorHeight = 32f;
-        [SerializeField] private float exteriorOrbitSpeed = 8f;
+        [SerializeField] private Vector3 snowglobeCenter = new Vector3(0f, 10f, 0f);
+        [SerializeField] private float exteriorRadius = 148f;
+        [SerializeField] private float exteriorHeight = 36f;
+        [SerializeField] private float exteriorOrbitSpeed = 7f;
         [SerializeField] private float modeBlendSpeed = 4.5f;
 
         private float _yaw;
         private float _pitch = 16f;
-        private float _exteriorAngle = -145f;
+        private float _exteriorAngle = -110f;
         private float _shakeIntensity;
         private float _shakeTimer;
         private float _shakeDuration;
@@ -62,6 +62,19 @@ namespace SnowglobeAscent
             if (target != null)
             {
                 _yaw = target.eulerAngles.y;
+            }
+
+            // Snap immediately to scenic exterior Snowglobe vantage when starting in Main Menu
+            if (GameManager.Instance != null && GameManager.Instance.CurrentState == GameState.MainMenu)
+            {
+                float rad = _exteriorAngle * Mathf.Deg2Rad;
+                Vector3 extPos = new Vector3(
+                    snowglobeCenter.x + Mathf.Cos(rad) * exteriorRadius,
+                    exteriorHeight,
+                    snowglobeCenter.z + Mathf.Sin(rad) * exteriorRadius
+                );
+                transform.position = extPos;
+                transform.rotation = Quaternion.LookRotation((snowglobeCenter - extPos).normalized, Vector3.up);
             }
         }
 
