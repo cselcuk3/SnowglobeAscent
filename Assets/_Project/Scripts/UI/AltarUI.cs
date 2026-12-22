@@ -86,7 +86,7 @@ namespace SnowglobeAscent
 
             if (presetLunarButton != null) presetLunarButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetLunarEclipse(), 2));
             if (presetFrozenButton != null) presetFrozenButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetFrozenGears(), 3));
-            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetSkyWalker(), 5));
+            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetSkyWalker(), 6));
         }
 
         private void OnEnable()

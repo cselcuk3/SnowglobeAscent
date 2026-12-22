@@ -103,7 +103,7 @@ namespace SnowglobeAscent
             p.playerScale = SafeClamp(p.playerScale, 0.55f, 1.45f, 1.0f);
             p.moveSpeedMult = SafeClamp(p.moveSpeedMult, 0.55f, 1.75f, 1.0f);
             p.jumpMult = SafeClamp(p.jumpMult, 0.75f, 1.55f, 1.0f);
-            p.extraAirJumps = Mathf.Clamp(p.extraAirJumps, 0, 3);
+            p.extraAirJumps = Mathf.Clamp(p.extraAirJumps, 0, 4);
             p.gravityMult = SafeClamp(p.gravityMult, 0.38f, 1.60f, 1.0f);
             p.dashPowerMult = SafeClamp(p.dashPowerMult, 0.60f, 1.65f, 1.0f);
             p.groundFrictionMult = SafeClamp(p.groundFrictionMult, 0.15f, 1.20f, 1.0f);
@@ -158,8 +158,8 @@ namespace SnowglobeAscent
             }
             else
             {
-                maxBlessingBudget = 3.60f;
-                requiredCurseRatio = 0.30f;
+                maxBlessingBudget = 4.20f;
+                requiredCurseRatio = 0.28f;
             }
 
             float blessingScore = ComputeBlessingScore(p);

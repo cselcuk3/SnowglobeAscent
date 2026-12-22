@@ -22,7 +22,7 @@ namespace SnowglobeAscent
                 "  * 0 Coins (Pauper): Grant only a TINY micro-blessing (e.g. gravityMult 0.85, moveSpeedMult 1.10, NO extraAirJumps, NO ice bridge) paired with a HARSH curse.\n" +
                 "  * 1-2 Coins (Bronze): Grant a MODEST single blessing (e.g. 1 extraAirJump OR gravityMult 0.68 OR playerScale 0.64 OR obstacleSpeedMult 0.55) paired with a solid curse.\n" +
                 "  * 3-5 Coins (Silver): Grant a STRONG blessing (e.g. gravityMult 0.50, extraAirJumps 2, spawnIceBridge true, or 2 combined requested perks) paired with a moderate curse.\n" +
-                "  * 6+ Coins (Golden Sovereign): Grant a MYTHIC maximum-strength blessing matching their wish paired with only a light thematic curse.\n" +
+                "  * 6+ Coins (Golden Sovereign): Grant a MYTHIC maximum-strength blessing matching their wish (e.g. extraAirJumps 3 for quad jump or 4 for penta jump, jumpMult 1.45-1.55, gravityMult 0.40) paired with only a light thematic curse.\n" +
                 "- Then add ONLY 1-2 thematic Curse parameters proportional to the wager tier.\n\n" +
                 "THE 5 FORBIDDEN LAWS (set forbiddenViolation=true and leave numeric fields at defaults if violated):\n" +
                 "1. No teleporting, flying infinitely, or instant-win shortcuts.\n" +
@@ -40,7 +40,7 @@ namespace SnowglobeAscent
                 "  \"playerScale\": 1.0,          // [0.55 to 1.45]\n" +
                 "  \"moveSpeedMult\": 1.0,        // [0.55 to 1.75]\n" +
                 "  \"jumpMult\": 1.0,             // [0.75 to 1.55]\n" +
-                "  \"extraAirJumps\": 0,          // [0 to 3]\n" +
+                "  \"extraAirJumps\": 0,          // [0 to 4] (1=double, 2=triple, 3=quad, 4=penta; 3-4 ONLY for 6+ Coins!)\n" +
                 "  \"gravityMult\": 1.0,          // [0.38 to 1.60]\n" +
                 "  \"dashEnabled\": true,         // false = dash disabled curse\n" +
                 "  \"dashPowerMult\": 1.0,        // [0.60 to 1.65]\n" +
