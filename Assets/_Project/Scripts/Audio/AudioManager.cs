@@ -16,6 +16,7 @@ namespace SnowglobeAscent
         public AudioClip sfxDash;
         public AudioClip sfxLand;
         public AudioClip sfxJumpPad;
+        public AudioClip sfxPlayerDamage;
 
         [Header("Progression & World SFX")]
         public AudioClip sfxCrystalPickup;
@@ -103,6 +104,7 @@ namespace SnowglobeAscent
             }
 
             JumpPad.OnAnyJumpPadTriggered += HandleJumpPad;
+            PlayerHealth.OnAnyPlayerDamaged += HandlePlayerDamage;
             FrostCrystal.OnAnyCrystalCollected += HandleCrystal;
             SummitPortal.OnPortalActivated += HandlePortalUnlock;
             SummitPortal.OnPortalEntered += HandleVictory;
@@ -135,6 +137,7 @@ namespace SnowglobeAscent
             }
 
             JumpPad.OnAnyJumpPadTriggered -= HandleJumpPad;
+            PlayerHealth.OnAnyPlayerDamaged -= HandlePlayerDamage;
             FrostCrystal.OnAnyCrystalCollected -= HandleCrystal;
             SummitPortal.OnPortalActivated -= HandlePortalUnlock;
             SummitPortal.OnPortalEntered -= HandleVictory;
@@ -168,6 +171,7 @@ namespace SnowglobeAscent
         private void HandleDash() => PlayOneShot(sfxDash, 0.85f, 0.06f);
         private void HandleLand(float impact) => PlayOneShot(sfxLand, Mathf.Clamp(impact / 14f, 0.25f, 0.75f), 0.08f);
         private void HandleJumpPad() => PlayOneShot(sfxJumpPad, 0.90f, 0.04f);
+        private void HandlePlayerDamage(float _) => PlayOneShot(sfxPlayerDamage != null ? sfxPlayerDamage : sfxPactRejected, 0.95f, 0.05f);
         private void HandleCrystal(Vector3 _) => PlayOneShot(sfxCrystalPickup, 1.0f, 0.02f);
         private void HandleCheckpoint(string _) => PlayOneShot(sfxCheckpoint, 0.85f, 0.02f);
         private void HandleRespawn() => PlayOneShot(sfxRespawn, 0.80f, 0.03f);

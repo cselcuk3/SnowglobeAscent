@@ -10,6 +10,7 @@ namespace SnowglobeAscent
         [SerializeField] private float degreesPerSecond = 40f;
         [SerializeField] private bool isHazardSweeper = false;
         [SerializeField] private float hazardKnockback = 12f;
+        [SerializeField] private float hazardDamage = 50f;
 
         [Header("Visual Frost Feedback")]
         [SerializeField] private Color normalTint = Color.white;
@@ -110,13 +111,20 @@ namespace SnowglobeAscent
             if (away.sqrMagnitude < 0.01f) away = Vector3.forward;
             away.Normalize();
 
+            // Apply 50% HP hazard damage (2 hits = kill & respawn!)
+            PlayerHealth health = other.GetComponent<PlayerHealth>();
+            if (health != null && hazardDamage > 0f)
+            {
+                health.TakeDamage(hazardDamage);
+            }
+
             // Tangential + outward knockback
             Vector3 tangent = Vector3.Cross(Vector3.up, away) * Mathf.Sign(degreesPerSecond * WorldModifiers.ObstacleSpeedMult);
             Vector3 push = (away * 0.7f + tangent * 0.5f).normalized * hazardKnockback + Vector3.up * 4.5f;
             pc.LaunchImpulse(push);
 
             ThirdPersonCamera cam = FindAnyObjectByType<ThirdPersonCamera>();
-            cam?.AddShake(0.28f, 0.22f);
+            cam?.AddShake(0.32f, 0.25f);
         }
     }
 }

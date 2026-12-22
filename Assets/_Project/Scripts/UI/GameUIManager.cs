@@ -29,6 +29,9 @@ namespace SnowglobeAscent
         [SerializeField] private TMP_Text activePactDetailsText;
         [SerializeField] private Image dashFillImage;
         [SerializeField] private TMP_Text dashLabelText;
+        [SerializeField] private Image healthFillImage;
+        [SerializeField] private TMP_Text healthLabelText;
+        [SerializeField] private Image damageFlashImage;
         [SerializeField] private GameObject toastBanner;
         [SerializeField] private TMP_Text toastText;
 
@@ -55,7 +58,15 @@ namespace SnowglobeAscent
         private PlayerController _player;
         private float _toastTimer;
         private float _flashAlpha;
+        private float _damageFlashAlpha;
         private bool _showControlsHint = true;
+
+        public void WireHealthUI(Image hpFill, TMP_Text hpLabel, Image dmgFlash)
+        {
+            healthFillImage = hpFill;
+            healthLabelText = hpLabel;
+            damageFlashImage = dmgFlash;
+        }
 
         public void WireReferences(
             GameObject mainMenu, GameObject hud, GameObject pause, GameObject victory,
@@ -161,6 +172,19 @@ namespace SnowglobeAscent
                 WorldPactManager.Instance.OnPactReset += HandlePactReset;
             }
 
+            PlayerHealth.OnAnyHealthChanged += HandleHealthChanged;
+            PlayerHealth.OnAnyPlayerDamaged += HandlePlayerDamaged;
+            PlayerHealth ph = FindAnyObjectByType<PlayerHealth>();
+            if (ph != null) HandleHealthChanged(ph.CurrentHealth, ph.MaxHealth);
+
+            if (damageFlashImage != null)
+            {
+                var dc = damageFlashImage.color;
+                dc.a = 0f;
+                damageFlashImage.color = dc;
+                damageFlashImage.raycastTarget = false;
+            }
+
             if (controlsOverlay != null) controlsOverlay.SetActive(false);
             if (creditsOverlay != null) creditsOverlay.SetActive(false);
             if (activePactBanner != null) activePactBanner.SetActive(false);
@@ -188,6 +212,8 @@ namespace SnowglobeAscent
                 WorldPactManager.Instance.OnPactApplied -= HandlePactApplied;
                 WorldPactManager.Instance.OnPactReset -= HandlePactReset;
             }
+            PlayerHealth.OnAnyHealthChanged -= HandleHealthChanged;
+            PlayerHealth.OnAnyPlayerDamaged -= HandlePlayerDamaged;
         }
 
         private void Update()
@@ -227,6 +253,35 @@ namespace SnowglobeAscent
                 c.a = _flashAlpha;
                 escapeFlashImage.color = c;
             }
+
+            if (_damageFlashAlpha > 0f && damageFlashImage != null)
+            {
+                _damageFlashAlpha = Mathf.Max(0f, _damageFlashAlpha - Time.unscaledDeltaTime * 1.6f);
+                Color dc = damageFlashImage.color;
+                dc.a = _damageFlashAlpha;
+                damageFlashImage.color = dc;
+            }
+        }
+
+        private void HandleHealthChanged(float current, float max)
+        {
+            float norm = max > 0.01f ? Mathf.Clamp01(current / max) : 1f;
+            if (healthFillImage != null)
+            {
+                healthFillImage.fillAmount = norm;
+                healthFillImage.color = norm > 0.55f
+                    ? new Color(0.18f, 0.85f, 0.52f, 1f)
+                    : new Color(0.92f, 0.24f, 0.26f, 1f);
+            }
+            if (healthLabelText != null)
+            {
+                healthLabelText.text = $"HEALTH: {Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}";
+            }
+        }
+
+        private void HandlePlayerDamaged(float _)
+        {
+            _damageFlashAlpha = 0.42f;
         }
 
         private void UpdateDashBar()
