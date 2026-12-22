@@ -7889,7 +7889,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.WorldPactManager
   player: {fileID: 1545988074}
   towerHelperPlatforms: {fileID: 1866076028}
-  sunLight: {fileID: 1717965218}
+  sunLight: {fileID: 860931458}
   snowfallParticles: {fileID: 286167648}
   snowglobeInteriorDomeRenderer: {fileID: 358663052}
 --- !u!114 &458797831
@@ -17288,8 +17288,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.95, g: 0.97, b: 1, a: 1}
+  m_Intensity: 1.25
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -17298,7 +17298,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.72
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -17351,7 +17351,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860931456}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.38457704, y: -0.2974213, z: 0.1324205, w: 0.86377424}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -42759,11 +42759,6 @@ PrefabInstance:
 --- !u!4 &1717965217 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4687275319227263509, guid: 027f59b8edbb01045bef7d0b9db33c55, type: 3}
-  m_PrefabInstance: {fileID: 1717965216}
-  m_PrefabAsset: {fileID: 0}
---- !u!108 &1717965218 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 7915933349169461205, guid: 027f59b8edbb01045bef7d0b9db33c55, type: 3}
   m_PrefabInstance: {fileID: 1717965216}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1718349689
