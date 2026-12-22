@@ -197,7 +197,7 @@ namespace SnowglobeAscent
             }
 
             WorldModifiers.ResetDefaults();
-            ApplyAtmosphereVisuals(new Color(0.78f, 0.88f, 0.98f, 1f), 0.0045f, 1.0f);
+            ApplyAtmosphereVisuals(new Color(0.76f, 0.87f, 0.98f, 1f), 0.0074f, 1.0f);
         }
 
         public void TriggerGlobeShake(float intensity, float duration)
@@ -217,21 +217,30 @@ namespace SnowglobeAscent
         {
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = fogDensity;
-            RenderSettings.fogColor = Color.Lerp(new Color(0.75f, 0.85f, 0.95f, 1f), skyTint, 0.65f);
+            RenderSettings.fogDensity = Mathf.Max(fogDensity, 0.0068f);
+            RenderSettings.fogColor = Color.Lerp(new Color(0.72f, 0.84f, 0.96f, 1f), skyTint, 0.55f);
 
             if (sunLight != null)
             {
-                sunLight.color = Color.Lerp(_defaultLightColor, skyTint, 0.48f);
+                sunLight.color = Color.Lerp(_defaultLightColor, skyTint, 0.42f);
             }
-            RenderSettings.ambientLight = Color.Lerp(_defaultAmbientColor, skyTint, 0.45f);
+            if (RenderSettings.ambientMode == UnityEngine.Rendering.AmbientMode.Trilight)
+            {
+                RenderSettings.ambientSkyColor = Color.Lerp(new Color(0.56f, 0.74f, 0.94f, 1f), skyTint, 0.40f);
+                RenderSettings.ambientEquatorColor = Color.Lerp(new Color(0.38f, 0.50f, 0.66f, 1f), skyTint, 0.35f);
+                RenderSettings.ambientGroundColor = new Color(0.16f, 0.24f, 0.37f, 1f);
+            }
+            else
+            {
+                RenderSettings.ambientLight = Color.Lerp(_defaultAmbientColor, skyTint, 0.45f);
+            }
 
             if (snowfallParticles != null)
             {
                 var emission = snowfallParticles.emission;
-                emission.rateOverTime = Mathf.Clamp(65f * snowIntensity, 12f, 360f);
+                emission.rateOverTime = Mathf.Clamp(380f * snowIntensity, 120f, 1600f);
                 var main = snowfallParticles.main;
-                main.simulationSpeed = Mathf.Clamp(0.7f + snowIntensity * 0.35f, 0.5f, 2.6f);
+                main.simulationSpeed = Mathf.Clamp(0.85f + snowIntensity * 0.30f, 0.6f, 2.4f);
             }
 
             if (snowglobeInteriorDomeRenderer != null)

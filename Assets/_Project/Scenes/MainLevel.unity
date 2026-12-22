@@ -15,14 +15,14 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.62, g: 0.76, b: 0.9, a: 1}
+  m_FogColor: {r: 0.71, g: 0.83, b: 0.95, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.0038
+  m_FogDensity: 0.0074
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.26, g: 0.36, b: 0.5, a: 1}
-  m_AmbientEquatorColor: {r: 0.24, g: 0.34, b: 0.48, a: 1}
-  m_AmbientGroundColor: {r: 0.14, g: 0.2, b: 0.32, a: 1}
+  m_AmbientSkyColor: {r: 0.56, g: 0.74, b: 0.94, a: 1}
+  m_AmbientEquatorColor: {r: 0.38, g: 0.5, b: 0.66, a: 1}
+  m_AmbientGroundColor: {r: 0.16, g: 0.24, b: 0.37, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a80e5866858c7644abdab82496e70c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.JumpPad
-  launchVelocity: {x: -1.8, y: 13.8, z: 5.4}
+  launchVelocity: {x: -1.7, y: 16.2, z: 5.4}
   cooldown: 0.25
 --- !u!65 &17244347
 BoxCollider:
@@ -1012,7 +1012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a80e5866858c7644abdab82496e70c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.JumpPad
-  launchVelocity: {x: 6.2, y: 12.2, z: 0.5}
+  launchVelocity: {x: 5.7, y: 14.5, z: 0.4}
   cooldown: 0.25
 --- !u!65 &45631239
 BoxCollider:
@@ -4096,7 +4096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a80e5866858c7644abdab82496e70c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.JumpPad
-  launchVelocity: {x: -13, y: 6.5, z: -11.5}
+  launchVelocity: {x: -12.4, y: 11.5, z: -10.8}
   cooldown: 0.25
 --- !u!65 &254741555
 BoxCollider:
@@ -5215,7 +5215,7 @@ ParticleSystem:
       serializedVersion: 3
       minMaxState: 3
       scalar: 14
-      minScalar: 9
+      minScalar: 9.5
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -5231,8 +5231,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 3.6
-      minScalar: 1.8
+      scalar: 0.8
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -5249,7 +5249,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.95, g: 0.98, b: 1, a: 0.85}
+      maxColor: {r: 0.96, g: 0.99, b: 1, a: 0.92}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -5313,8 +5313,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.42
-      minScalar: 0.16
+      scalar: 0.5
+      minScalar: 0.24
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -5414,7 +5414,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 1400
+    maxNumParticles: 4500
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -5536,7 +5536,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 75
+      scalar: 380
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -5873,8 +5873,8 @@ ParticleSystem:
     x:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.35
-      minScalar: -0.35
+      scalar: 1.4
+      minScalar: -1.4
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -5926,8 +5926,8 @@ ParticleSystem:
     y:
       serializedVersion: 3
       minMaxState: 3
-      scalar: -2.2
-      minScalar: -4.2
+      scalar: -3.6
+      minScalar: -5.2
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -5943,8 +5943,8 @@ ParticleSystem:
     z:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.35
-      minScalar: -0.35
+      scalar: 1.4
+      minScalar: -1.4
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -21064,7 +21064,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a80e5866858c7644abdab82496e70c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.JumpPad
-  launchVelocity: {x: -10.2, y: 15, z: 12.2}
+  launchVelocity: {x: -10.3, y: 15, z: 12.35}
   cooldown: 0.25
 --- !u!65 &735868288
 BoxCollider:
@@ -23283,8 +23283,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0.95, g: 0.97, b: 1, a: 1}
-  m_Intensity: 1.25
+  m_Color: {r: 1, g: 0.95, b: 0.88, a: 1}
+  m_Intensity: 1.32
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -23293,7 +23293,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.72
+    m_Strength: 0.68
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -40836,7 +40836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a80e5866858c7644abdab82496e70c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowglobeAscent.JumpPad
-  launchVelocity: {x: 13.5, y: 12.5, z: -10.5}
+  launchVelocity: {x: 14.8, y: 16.5, z: -11.6}
   cooldown: 0.25
 --- !u!65 &1245799191
 BoxCollider:
@@ -62960,7 +62960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
-  priority: 10
+  priority: 1
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 92d25d60f1cbca04393161ade6165609, type: 2}
@@ -65612,7 +65612,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 0
+  m_Antialiasing: 1
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0

@@ -79,6 +79,7 @@ namespace SnowglobeAscent
         private float _appliedScale = 1.0f;
         private IPlatformCarrier _activeCarrier;
         private float _lastAirVerticalVelocity;
+        private float _launchMomentumTimer;
 
         private void Awake()
         {
@@ -149,7 +150,8 @@ namespace SnowglobeAscent
             Vector3 horiz = new Vector3(velocity.x, 0f, velocity.z);
             if (horiz.sqrMagnitude > 0.01f)
             {
-                _horizontalVelocity += horiz;
+                _horizontalVelocity = horiz;
+                _launchMomentumTimer = 1.65f;
             }
         }
 
@@ -290,11 +292,28 @@ namespace SnowglobeAscent
                 float friction = Mathf.Clamp(groundFrictionMult, 0.15f, 1.20f);
                 float accel = _isGrounded ? (baseGroundAccel * friction) : baseAirAccel;
 
-                // Slippery ice keeps momentum when releasing input
-                if (_isGrounded && rawInput.sqrMagnitude < 0.01f)
+                // Slippery ice keeps momentum when releasing input; JumpPad ballistic arc preserves launch speed!
+                if (_isGrounded)
                 {
-                    float decel = baseGroundAccel * friction * (friction < 0.5f ? 0.35f : 1.0f);
-                    _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, Vector3.zero, decel * dt);
+                    _launchMomentumTimer = 0f;
+                    if (rawInput.sqrMagnitude < 0.01f)
+                    {
+                        float decel = baseGroundAccel * friction * (friction < 0.5f ? 0.35f : 1.0f);
+                        _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, Vector3.zero, decel * dt);
+                    }
+                    else
+                    {
+                        _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desiredVel, accel * dt);
+                    }
+                }
+                else if (_launchMomentumTimer > 0f)
+                {
+                    _launchMomentumTimer = Mathf.Max(0f, _launchMomentumTimer - dt);
+                    // Preserve JumpPad ballistic arc; allow gentle directional steering only when pressing WASD
+                    if (rawInput.sqrMagnitude > 0.01f)
+                    {
+                        _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desiredVel, 4.5f * dt);
+                    }
                 }
                 else
                 {
