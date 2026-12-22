@@ -1,5 +1,6 @@
-// Written with Antigravity (Gemini); reviewed/edited for Snowglobe Ascent: Complete UI controller managing Main Menu (exterior Snowglobe camera), Gameplay HUD, Active Pact Banner, Dash bar, Toasts, Controls, Credits (G9), Pause (G8), and Escape Victory Screen (G2).
+// Written with Antigravity (Gemini); reviewed/edited for Snowglobe Ascent: Complete UI controller managing Main Menu (exterior Snowglobe camera), Gameplay HUD, Active Pact Banner, Dash bar, Toasts, Controls, Credits (G9), Pause (G8), and Animated 5-Star Escape Victory Screen (G2).
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,8 +37,12 @@ namespace SnowglobeAscent
         [SerializeField] private GameObject toastBanner;
         [SerializeField] private TMP_Text toastText;
 
-        [Header("Victory Summary")]
+        [Header("Victory Summary & 5-Star Reveal")]
         [SerializeField] private TMP_Text victoryStatsText;
+        [SerializeField] private Image[] victoryStarIcons;
+        [SerializeField] private Image[] victoryStarGlows;
+        [SerializeField] private TMP_Text victoryRankText;
+        [SerializeField] private TMP_Text victoryScoreText;
 
         [Header("Buttons")]
         [SerializeField] private Button mainPlayBtn;
@@ -61,6 +66,17 @@ namespace SnowglobeAscent
         private float _flashAlpha;
         private float _damageFlashAlpha;
         private bool _showControlsHint = true;
+        private Coroutine _starAnimCoroutine;
+        private int _victoryEarnedStars;
+        private bool _starAnimFinished;
+
+        public void WireVictoryStars(Image[] stars, Image[] glows, TMP_Text rankTxt, TMP_Text scoreTxt)
+        {
+            victoryStarIcons = stars;
+            victoryStarGlows = glows;
+            victoryRankText = rankTxt;
+            victoryScoreText = scoreTxt;
+        }
 
         public void WireHealthUI(Image hpFill, TMP_Text hpLabel, Image dmgFlash)
         {
@@ -270,6 +286,24 @@ namespace SnowglobeAscent
                 dc.a = _damageFlashAlpha;
                 damageFlashImage.color = dc;
             }
+
+            if (_starAnimFinished && victoryPanel != null && victoryPanel.activeSelf && victoryStarIcons != null)
+            {
+                for (int i = 0; i < victoryStarIcons.Length && i < _victoryEarnedStars; i++)
+                {
+                    if (victoryStarIcons[i] == null) continue;
+                    float wave = Mathf.Sin(Time.unscaledTime * 3.4f - i * 0.65f);
+                    float pulse = 1.0f + wave * 0.06f;
+                    victoryStarIcons[i].rectTransform.localScale = Vector3.one * pulse;
+                    victoryStarIcons[i].rectTransform.localRotation = Quaternion.Euler(0f, 0f, wave * 5.5f);
+                    if (victoryStarGlows != null && i < victoryStarGlows.Length && victoryStarGlows[i] != null)
+                    {
+                        Color gc = victoryStarGlows[i].color;
+                        gc.a = 0.28f + (wave * 0.5f + 0.5f) * 0.25f;
+                        victoryStarGlows[i].color = gc;
+                    }
+                }
+            }
         }
 
         private void HandleHealthChanged(float current, float max)
@@ -329,27 +363,206 @@ namespace SnowglobeAscent
             if (state == GameState.Victory)
             {
                 _flashAlpha = 0.92f;
-                if (victoryStatsText != null && GameManager.Instance != null)
+                if (GameManager.Instance != null)
                 {
                     float t = GameManager.Instance.ElapsedTime;
                     int mins = Mathf.FloorToInt(t / 60f);
                     int secs = Mathf.FloorToInt(t % 60f);
                     string aiMode = LLMClient.Instance != null ? LLMClient.Instance.ActiveProviderName : "Offline Spirit Mode";
-                    victoryStatsText.text =
-                        $"Escape Time:  <b>{mins:00}:{secs:00}</b>\n" +
-                        $"Falls (Deaths):  <b>{GameManager.Instance.DeathCount}</b>\n" +
-                        $"Altar Pacts Sealed:  <b>{GameManager.Instance.PactsMade}</b>\n" +
-                        $"Spirit Mode:  <b>{aiMode}</b>";
+                    int normC = GameManager.Instance.NormalCrystalsCollected;
+                    int secC = GameManager.Instance.SecretCrystalsCollected;
+                    int stars = GameManager.Instance.StarsEarned;
+                    int finalScore = GameManager.Instance.CalculateVictoryScore();
+
+                    if (victoryStatsText != null)
+                    {
+                        victoryStatsText.text =
+                            $"Main Crystals: <b>{normC}/3</b>   |   Secret Crystals: <color=#FFD95A><b>{secC}/2</b></color>\n" +
+                            $"Escape Time: <b>{mins:00}:{secs:00}</b>   |   Falls: <b>{GameManager.Instance.DeathCount}</b>\n" +
+                            $"Coins Left: <b>{GameManager.Instance.FrostCoins}</b> ({GameManager.Instance.CoinsCollectedTotal}/{GameManager.Instance.TotalCoinsInLevel})   |   Pacts: <b>{GameManager.Instance.PactsMade}</b>\n" +
+                            $"Spirit Mode: <b>{aiMode}</b>";
+                    }
+
+                    if (_starAnimCoroutine != null) StopCoroutine(_starAnimCoroutine);
+                    _starAnimCoroutine = StartCoroutine(AnimateVictoryStarsRoutine(stars, finalScore));
                 }
             }
+            else
+            {
+                if (_starAnimCoroutine != null)
+                {
+                    StopCoroutine(_starAnimCoroutine);
+                    _starAnimCoroutine = null;
+                }
+                _starAnimFinished = false;
+            }
+        }
+
+        private IEnumerator AnimateVictoryStarsRoutine(int starsEarned, int targetScore)
+        {
+            _victoryEarnedStars = Mathf.Clamp(starsEarned, 0, 5);
+            _starAnimFinished = false;
+
+            Color emptyColor = new Color(0.20f, 0.27f, 0.38f, 0.85f);
+            Color goldColor = new Color(1.0f, 0.84f, 0.24f, 1f);
+            Color flashColor = new Color(1.0f, 0.98f, 0.82f, 1f);
+
+            if (victoryStarIcons != null)
+            {
+                for (int i = 0; i < victoryStarIcons.Length; i++)
+                {
+                    if (victoryStarIcons[i] != null)
+                    {
+                        victoryStarIcons[i].color = emptyColor;
+                        victoryStarIcons[i].rectTransform.localScale = Vector3.one * 0.78f;
+                        victoryStarIcons[i].rectTransform.localRotation = Quaternion.identity;
+                    }
+                    if (victoryStarGlows != null && i < victoryStarGlows.Length && victoryStarGlows[i] != null)
+                    {
+                        victoryStarGlows[i].color = new Color(1f, 0.82f, 0.25f, 0f);
+                        victoryStarGlows[i].rectTransform.localScale = Vector3.one * 0.6f;
+                    }
+                }
+            }
+
+            if (victoryRankText != null)
+            {
+                victoryRankText.text = "";
+                victoryRankText.rectTransform.localScale = Vector3.one * 0.5f;
+            }
+            if (victoryScoreText != null)
+            {
+                victoryScoreText.text = "SCORE: <b>0</b>";
+            }
+
+            yield return new WaitForSecondsRealtime(0.28f);
+
+            int displayedScore = 0;
+            int stepScore = _victoryEarnedStars > 0 ? Mathf.Max(1, targetScore / _victoryEarnedStars) : targetScore;
+
+            for (int i = 0; i < _victoryEarnedStars; i++)
+            {
+                AudioManager.Instance?.PlayStarPop(i);
+
+                Image star = (victoryStarIcons != null && i < victoryStarIcons.Length) ? victoryStarIcons[i] : null;
+                Image glow = (victoryStarGlows != null && i < victoryStarGlows.Length) ? victoryStarGlows[i] : null;
+
+                int startS = displayedScore;
+                int endS = (i == _victoryEarnedStars - 1) ? targetScore : Mathf.Min(targetScore, startS + stepScore);
+                float dur = 0.34f;
+                float elapsed = 0f;
+
+                while (elapsed < dur)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float u = Mathf.Clamp01(elapsed / dur);
+
+                    // Elastic overshoot curve: punchy 0.25 -> 1.52 -> 0.92 -> 1.00
+                    float overshoot = 1f + Mathf.Sin(u * Mathf.PI * 1.5f) * 0.52f * (1f - u);
+                    float scale = Mathf.Lerp(0.28f, 1.0f, Mathf.Min(1f, u * 1.45f)) * overshoot;
+                    float rotZ = Mathf.Lerp(-28f, 0f, u) + Mathf.Sin(u * Mathf.PI * 2f) * 10f * (1f - u);
+
+                    if (star != null)
+                    {
+                        star.rectTransform.localScale = Vector3.one * scale;
+                        star.rectTransform.localRotation = Quaternion.Euler(0f, 0f, rotZ);
+                        star.color = Color.Lerp(flashColor, goldColor, Mathf.SmoothStep(0f, 1f, u));
+                    }
+                    if (glow != null)
+                    {
+                        float gScale = Mathf.Lerp(0.6f, 1.45f, u);
+                        float gAlpha = Mathf.Sin(u * Mathf.PI) * 0.72f + 0.32f * u;
+                        glow.rectTransform.localScale = Vector3.one * gScale;
+                        glow.color = new Color(1f, 0.84f, 0.28f, gAlpha);
+                    }
+                    if (victoryScoreText != null)
+                    {
+                        displayedScore = Mathf.RoundToInt(Mathf.Lerp(startS, endS, u));
+                        victoryScoreText.text = $"SCORE: <color=#FFD95A><b>{displayedScore:N0}</b></color>";
+                    }
+                    yield return null;
+                }
+
+                if (star != null)
+                {
+                    star.rectTransform.localScale = Vector3.one;
+                    star.rectTransform.localRotation = Quaternion.identity;
+                    star.color = goldColor;
+                }
+                if (glow != null)
+                {
+                    glow.rectTransform.localScale = Vector3.one * 1.22f;
+                    glow.color = new Color(1f, 0.84f, 0.28f, 0.36f);
+                }
+                displayedScore = endS;
+                if (victoryScoreText != null)
+                {
+                    victoryScoreText.text = $"SCORE: <color=#FFD95A><b>{displayedScore:N0}</b></color>";
+                }
+
+                yield return new WaitForSecondsRealtime(0.08f);
+            }
+
+            // Subtle wobble for unearned star slots
+            if (victoryStarIcons != null && _victoryEarnedStars < victoryStarIcons.Length)
+            {
+                float wElapsed = 0f;
+                while (wElapsed < 0.22f)
+                {
+                    wElapsed += Time.unscaledDeltaTime;
+                    float wob = Mathf.Sin(wElapsed * 42f) * 6f * (1f - wElapsed / 0.22f);
+                    for (int k = _victoryEarnedStars; k < victoryStarIcons.Length; k++)
+                    {
+                        if (victoryStarIcons[k] != null)
+                            victoryStarIcons[k].rectTransform.localRotation = Quaternion.Euler(0f, 0f, wob);
+                    }
+                    yield return null;
+                }
+                for (int k = _victoryEarnedStars; k < victoryStarIcons.Length; k++)
+                {
+                    if (victoryStarIcons[k] != null)
+                        victoryStarIcons[k].rectTransform.localRotation = Quaternion.identity;
+                }
+            }
+
+            // Final rank banner pop-in
+            if (victoryRankText != null)
+            {
+                string rankLabel;
+                if (_victoryEarnedStars >= 5)
+                    rankLabel = "<color=#FFD84A>SNOWGLOBE GRANDMASTER  —  5 / 5 PERFECT STARS!</color>";
+                else if (_victoryEarnedStars == 4)
+                    rankLabel = "<color=#7CE8FF>GLACIER EXPLORER  —  4 / 5 STARS (1 Secret Left!)</color>";
+                else if (_victoryEarnedStars == 3)
+                    rankLabel = "<color=#D6F0FF>FROST CLIMBER  —  3 / 5 STARS (Find 2 Secret Paths!)</color>";
+                else
+                    rankLabel = $"<color=#B0C8E0>WINTER VOYAGER  —  {_victoryEarnedStars} / 5 STARS</color>";
+
+                victoryRankText.text = rankLabel;
+                float rElapsed = 0f;
+                while (rElapsed < 0.28f)
+                {
+                    rElapsed += Time.unscaledDeltaTime;
+                    float u = Mathf.Clamp01(rElapsed / 0.28f);
+                    float s = 0.55f + 0.45f * u + Mathf.Sin(u * Mathf.PI) * 0.22f;
+                    victoryRankText.rectTransform.localScale = Vector3.one * s;
+                    yield return null;
+                }
+                victoryRankText.rectTransform.localScale = Vector3.one;
+            }
+
+            _starAnimFinished = true;
         }
 
         private void HandleCrystalChanged(int have, int total)
         {
             if (crystalsText != null)
             {
+                int norm = GameManager.Instance != null ? GameManager.Instance.NormalCrystalsCollected : have;
+                int sec = GameManager.Instance != null ? GameManager.Instance.SecretCrystalsCollected : 0;
+                int maxSec = GameManager.Instance != null ? GameManager.Instance.TotalSecretCrystals : 2;
                 string col = have >= total ? "#00E5FF" : "#FFFFFF";
-                crystalsText.text = $"<color={col}>Frost Crystals: {have} / {total}</color>";
+                crystalsText.text = $"<color={col}>Crystals: {norm}/{total}</color>  <color=#FFD95A><size=15>(Secret: {sec}/{maxSec})</size></color>";
             }
         }
 

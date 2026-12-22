@@ -9,6 +9,7 @@ namespace SnowglobeAscent
         public static event Action<Vector3> OnAnyCrystalCollected;
 
         [SerializeField] private string crystalId = "FrostCrystal_01";
+        [SerializeField] private bool isSecretCrystal = false;
         [SerializeField] private float rotateSpeed = 75f;
         [SerializeField] private float bobAmplitude = 0.35f;
         [SerializeField] private float bobFrequency = 2.0f;
@@ -16,9 +17,12 @@ namespace SnowglobeAscent
         private Vector3 _basePos;
         private bool _collected;
 
-        public void Configure(string id)
+        public bool IsSecretCrystal => isSecretCrystal;
+
+        public void Configure(string id, bool isSecret = false)
         {
             crystalId = id;
+            isSecretCrystal = isSecret;
         }
 
         private void Start()
@@ -41,7 +45,7 @@ namespace SnowglobeAscent
 
             _collected = true;
             OnAnyCrystalCollected?.Invoke(transform.position);
-            GameManager.Instance?.RegisterCrystal();
+            GameManager.Instance?.RegisterCrystal(isSecretCrystal);
             gameObject.SetActive(false);
         }
     }

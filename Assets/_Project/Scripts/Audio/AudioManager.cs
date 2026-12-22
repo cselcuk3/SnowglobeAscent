@@ -169,6 +169,20 @@ namespace SnowglobeAscent
             _sfxSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * volumeScale));
         }
 
+        public void PlayStarPop(int starIndex)
+        {
+            if (_sfxSource == null) return;
+            AudioClip clip = (starIndex >= 4 && sfxCrystalPickup != null)
+                ? sfxCrystalPickup
+                : (sfxCoinPickup != null ? sfxCoinPickup : sfxCrystalPickup);
+            if (clip == null) return;
+
+            float[] pentatonicPitches = { 0.94f, 1.06f, 1.18f, 1.33f, 1.50f };
+            float pitch = pentatonicPitches[Mathf.Clamp(starIndex, 0, pentatonicPitches.Length - 1)];
+            _sfxSource.pitch = pitch;
+            _sfxSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * 0.95f));
+        }
+
         private void HandleJump() => PlayOneShot(sfxJump, 0.75f, 0.06f);
         private void HandleAirJump() => PlayOneShot(sfxAirJump, 0.85f, 0.05f);
         private void HandleDash() => PlayOneShot(sfxDash, 0.85f, 0.06f);

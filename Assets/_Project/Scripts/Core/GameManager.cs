@@ -21,11 +21,17 @@ namespace SnowglobeAscent
         [Header("Flow Settings")]
         [SerializeField] private bool startInMainMenu = false;
         [SerializeField] private int totalCrystals = 3;
+        [SerializeField] private int totalSecretCrystals = 2;
         [SerializeField] private int totalCoinsInLevel = 18;
 
         public GameState CurrentState { get; private set; } = GameState.Playing;
-        public int CrystalsCollected { get; private set; }
+        public int NormalCrystalsCollected { get; private set; }
+        public int SecretCrystalsCollected { get; private set; }
+        public int CrystalsCollected => NormalCrystalsCollected + SecretCrystalsCollected;
         public int TotalCrystals => totalCrystals;
+        public int TotalSecretCrystals => totalSecretCrystals;
+        public int MaxAllCrystals => totalCrystals + totalSecretCrystals;
+        public int StarsEarned => Mathf.Clamp(CrystalsCollected, 0, 5);
         public int FrostCoins { get; private set; }
         public int CoinsCollectedTotal { get; private set; }
         public int TotalCoinsInLevel => totalCoinsInLevel;
@@ -33,6 +39,7 @@ namespace SnowglobeAscent
         public int PactsMade { get; private set; }
         public float ElapsedTime { get; private set; }
         public bool IsPortalUnlocked => CrystalsCollected >= totalCrystals;
+        private bool _portalUnlockAnnounced;
 
         public event Action<GameState> OnGameStateChanged;
         public event Action<int, int> OnCrystalCountChanged;
@@ -135,20 +142,50 @@ namespace SnowglobeAscent
             }
         }
 
-        public void RegisterCrystal()
+        public void RegisterCrystal(bool isSecret = false)
         {
-            CrystalsCollected = Mathf.Clamp(CrystalsCollected + 1, 0, totalCrystals);
-            OnCrystalCountChanged?.Invoke(CrystalsCollected, totalCrystals);
-
-            if (CrystalsCollected >= totalCrystals)
+            if (isSecret)
             {
-                OnPortalUnlocked?.Invoke();
-                ShowToast("All 3 Frost Crystals Gathered! The Summit Snowflake Portal is OPEN!");
+                SecretCrystalsCollected = Mathf.Clamp(SecretCrystalsCollected + 1, 0, totalSecretCrystals);
             }
             else
             {
-                ShowToast($"Frost Crystal Collected ({CrystalsCollected}/{totalCrystals})");
+                NormalCrystalsCollected = Mathf.Clamp(NormalCrystalsCollected + 1, 0, totalCrystals);
             }
+
+            OnCrystalCountChanged?.Invoke(CrystalsCollected, totalCrystals);
+
+            if (IsPortalUnlocked && !_portalUnlockAnnounced)
+            {
+                _portalUnlockAnnounced = true;
+                OnPortalUnlocked?.Invoke();
+                if (isSecret)
+                {
+                    ShowToast($"SECRET FROST CRYSTAL FOUND! Summit Portal OPEN ({CrystalsCollected}/{MaxAllCrystals} Stars!)");
+                }
+                else
+                {
+                    ShowToast($"3 Frost Crystals Gathered! Summit Portal is OPEN! (Find Secret Crystals for 5/5 Stars)");
+                }
+            }
+            else if (isSecret)
+            {
+                ShowToast($"SECRET FROST CRYSTAL FOUND! (+1 Bonus Star — {CrystalsCollected}/{MaxAllCrystals} Stars!)");
+            }
+            else
+            {
+                ShowToast($"Frost Crystal Collected ({NormalCrystalsCollected}/{totalCrystals} Main | {CrystalsCollected}/{MaxAllCrystals} Stars)");
+            }
+        }
+
+        public int CalculateVictoryScore()
+        {
+            int normalPts = NormalCrystalsCollected * 1000;
+            int secretPts = SecretCrystalsCollected * 1500;
+            int coinPts = FrostCoins * 150;
+            int survivalPts = Mathf.Max(0, 1000 - DeathCount * 150);
+            int speedPts = Mathf.Max(0, 600 - Mathf.FloorToInt(ElapsedTime * 2f));
+            return normalPts + secretPts + coinPts + survivalPts + speedPts;
         }
 
         public void RegisterDeath()
