@@ -4,8 +4,8 @@
 
 | Asset Name | Category | Source | Licence | Edited? | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Winter_Tree.fbx` | 3D Environment Mesh | Custom/Project Roblox Export (`Winter_Tree`) | Project Author / Custom Export | Yes | Rescaled to Unity meters & fitted with clean primitive trunk/branch colliders |
-| `Kartanesi_sus.gltf` | 3D Landmark Mesh | Custom/Project Roblox Export (Glowing Snowflake) | Project Author / Custom Export | Yes | Imported via `glTFast`, paired with Unity URP HDR Emissive material & sparkle VFX |
+| `Winter_Tree.fbx` | 3D Environment Mesh | Custom 3D Model Export (`Winter_Tree`) | Project Author (Original) | Yes | Rescaled to Unity meters & fitted with clean primitive trunk/branch colliders |
+| `Kartanesi_sus.gltf` | 3D Landmark Mesh | Custom 3D Model Export (`Glowing Snowflake`) | Project Author (Original) | Yes | Imported via `glTFast`, paired with Unity URP HDR Emissive material & sparkle VFX |
 | `Exportspheresky.gltf` / `SnowglobeDome_Panorama.png` | Dome Sky Panorama Texture | Poly Haven Winter Panorama (via `Exportspheresky.gltf`) | CC0 1.0 (Public Domain) | Yes | Extracted embedded equirectangular texture for `M_SnowglobeDome_Interior` (`Cull Front` URP shader, replaceable `_BaseMap`) |
 | Unity 6 URP, Cinemachine, ProBuilder, glTFast, Input System, uGUI/TMP | Engine & Official Packages | Unity Registry (Official) | Unity Companion / Apache-2.0 (`glTFast`) | No | Installed strictly via official Unity Package Manager |
 | Antigravity (Gemini) | Development AI Assistant | Google DeepMind | Commercial / Course-disclosed Dev Tool | Yes | Assisted C# scripts (each marked with top-of-file header), shaders, and scene tooling |
