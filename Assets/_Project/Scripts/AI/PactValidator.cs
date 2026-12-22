@@ -131,14 +131,14 @@ namespace SnowglobeAscent
             }
 
             // 5. Enforce Coin Wager Power Cap & Blessing/Curse Budget (A4: Code Decides!)
-            //    More coins wagered = higher allowed Blessing ceiling & lighter Curse tax!
+            //    1 Coin = Shrink / Return to Normal / Bronze; 3-9 = Silver (Triple); 10-14 = Gold (Quad 4x); 15+ = Diamond (Penta 5x)
             float maxBlessingBudget;
             float requiredCurseRatio;
             if (coinsBet <= 0)
             {
                 maxBlessingBudget = 0.55f;
                 requiredCurseRatio = 0.85f;
-                // 0-coin pauper wager cannot unlock high-tier secrets (Ice Bridge, Air Jumps, or full Shrink)
+                // 0-coin pauper wager cannot unlock Shrink (<0.78), Air Jumps, or Ice Bridge
                 p.spawnIceBridge = false;
                 p.extraAirJumps = 0;
                 if (p.playerScale < 0.78f) p.playerScale = 0.78f;
@@ -150,16 +150,23 @@ namespace SnowglobeAscent
                 if (p.extraAirJumps > 1) p.extraAirJumps = 1;
                 if (coinsBet < 2) p.spawnIceBridge = false;
             }
-            else if (coinsBet <= 5)
+            else if (coinsBet <= 9)
             {
-                maxBlessingBudget = 2.15f;
+                maxBlessingBudget = 2.25f;
                 requiredCurseRatio = 0.42f;
                 if (p.extraAirJumps > 2) p.extraAirJumps = 2;
             }
+            else if (coinsBet <= 14)
+            {
+                maxBlessingBudget = 3.60f;
+                requiredCurseRatio = 0.30f;
+                if (p.extraAirJumps > 3) p.extraAirJumps = 3; // Quad Jump (4 total jumps) requires 10+ Coins!
+            }
             else
             {
-                maxBlessingBudget = 4.20f;
-                requiredCurseRatio = 0.28f;
+                maxBlessingBudget = 4.60f;
+                requiredCurseRatio = 0.25f;
+                // Penta Jump (extraAirJumps=4 => 5 total jumps) unlocked at 15+ Coins!
             }
 
             float blessingScore = ComputeBlessingScore(p);

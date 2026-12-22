@@ -86,7 +86,7 @@ namespace SnowglobeAscent
 
             if (presetLunarButton != null) presetLunarButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetLunarEclipse(), 2));
             if (presetFrozenButton != null) presetFrozenButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetFrozenGears(), 3));
-            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetSkyWalker(), 6));
+            if (presetSkyButton != null) presetSkyButton.onClick.AddListener(() => TryApplyOfflinePreset(PactPayload.CreatePresetSkyWalker(), 10));
         }
 
         private void OnEnable()
@@ -221,10 +221,11 @@ namespace SnowglobeAscent
             int wallet = GameManager.Instance != null ? GameManager.Instance.FrostCoins : 0;
             if (_currentWager > wallet) _currentWager = wallet;
 
-            string tierLabel = _currentWager <= 0 ? "<color=#FF8A80>Pauper (Tiny Blessing / Harsh Curse)</color>" :
-                               _currentWager <= 2 ? "<color=#FFD54F>Bronze (Modest Single Blessing)</color>" :
-                               _currentWager <= 5 ? "<color=#80DEEA>Silver (Strong Blessing / Mild Curse)</color>" :
-                                                    "<color=#69F0AE>Golden Sovereign (Mythic Blessing / Light Curse)</color>";
+            string tierLabel = _currentWager <= 0 ? "<color=#FF8A80>Pauper (Tiny / Harsh Curse)</color>" :
+                               _currentWager <= 2 ? "<color=#FFD54F>Bronze (Shrink/Normal/Double)</color>" :
+                               _currentWager <= 9 ? "<color=#80DEEA>Silver (Strong / Triple Jump)</color>" :
+                               _currentWager <= 14 ? "<color=#FFCA28>Gold (4x Quad Jump!)</color>" :
+                                                     "<color=#69F0AE>Diamond (5x Penta Jump!)</color>";
             if (wagerDisplayText != null)
             {
                 wagerDisplayText.text = $"Wager: <b>{_currentWager}</b> / {wallet} Coins  —  {tierLabel}";
@@ -367,10 +368,32 @@ namespace SnowglobeAscent
         private void OnResetPactClicked()
         {
             OnAltarButtonClicked?.Invoke();
-            WorldPactManager.Instance?.ResetPact();
+            var pm = WorldPactManager.Instance ?? FindAnyObjectByType<WorldPactManager>();
+            if (pm == null || !pm.HasActivePact)
+            {
+                if (spiritResultText != null)
+                {
+                    spiritResultText.text = "<color=#B0BEC5>You are already in your normal form (no active pact to lift).</color>";
+                }
+                return;
+            }
+
+            var gm = GameManager.Instance ?? FindAnyObjectByType<GameManager>();
+            if (gm != null && !gm.TrySpendCoins(1))
+            {
+                if (spiritResultText != null)
+                {
+                    spiritResultText.text = "<color=#FF8A80>Returning to normal requires <b>1 Frost Coin</b> (You have 0 Coins).</color>";
+                }
+                RefreshWagerUI();
+                return;
+            }
+
+            pm.ResetPact();
+            RefreshWagerUI();
             if (spiritResultText != null)
             {
-                spiritResultText.text = "<color=#80DEEA>Your active pact has been lifted. Gravity, wheels, and weather returned to balance.</color>";
+                spiritResultText.text = "<color=#80DEEA>Spent <b>1 Coin</b> — Your active pact has been lifted and you returned to normal.</color>";
             }
         }
 

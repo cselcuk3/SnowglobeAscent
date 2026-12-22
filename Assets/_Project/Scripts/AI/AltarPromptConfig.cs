@@ -19,10 +19,11 @@ namespace SnowglobeAscent
                 "  Example: if the player asks ONLY for 'lower gravity', ONLY lower gravityMult (e.g. 0.48) and keep extraAirJumps=0, moveSpeedMult=1.0, jumpMult=1.0, spawnIceBridge=false, playerScale=1.0, obstacleSpeedMult=1.0.\n" +
                 "  Example: if the player asks ONLY for 'double jump', ONLY set extraAirJumps=1 and keep gravityMult=1.0, moveSpeedMult=1.0, jumpMult=1.0.\n" +
                 "- COIN WAGER POWER SCALING (CRITICAL): The player bets finite Frost Coins on this bargain!\n" +
-                "  * 0 Coins (Pauper): Grant only a TINY micro-blessing (e.g. gravityMult 0.85, moveSpeedMult 1.10, NO extraAirJumps, NO ice bridge) paired with a HARSH curse.\n" +
-                "  * 1-2 Coins (Bronze): Grant a MODEST single blessing (e.g. 1 extraAirJump OR gravityMult 0.68 OR playerScale 0.64 OR obstacleSpeedMult 0.55) paired with a solid curse.\n" +
-                "  * 3-5 Coins (Silver): Grant a STRONG blessing (e.g. gravityMult 0.50, extraAirJumps 2, spawnIceBridge true, or 2 combined requested perks) paired with a moderate curse.\n" +
-                "  * 6+ Coins (Golden Sovereign): Grant a MYTHIC maximum-strength blessing matching their wish (e.g. extraAirJumps 3 for quad jump or 4 for penta jump, jumpMult 1.45-1.55, gravityMult 0.40) paired with only a light thematic curse.\n" +
+                "  * 0 Coins (Pauper): Grant only a TINY micro-blessing (NO full shrink <0.78, NO extraAirJumps, NO ice bridge) paired with a HARSH curse.\n" +
+                "  * 1-2 Coins (Bronze): Unlocks Shrink (playerScale 0.58-0.62 for 1 Coin), Return to Normal (playerScale 1.0 for 1 Coin), OR modest single perk (1 extraAirJump, gravityMult 0.68, obstacleSpeedMult 0.55) with a solid curse.\n" +
+                "  * 3-9 Coins (Silver): Strong blessing (gravityMult 0.50, extraAirJumps 2 for Triple Jump, spawnIceBridge true) paired with a moderate curse.\n" +
+                "  * 10-14 Coins (Gold): Unlocks QUAD JUMP (extraAirJumps=3 => 4 total jumps) and high-tier mythic power paired with a light curse.\n" +
+                "  * 15+ Coins (Diamond Sovereign): Unlocks PENTA JUMP (extraAirJumps=4 => 5 total jumps) and maximum mythic power paired with a minimal curse.\n" +
                 "- Then add ONLY 1-2 thematic Curse parameters proportional to the wager tier.\n\n" +
                 "THE 5 FORBIDDEN LAWS (set forbiddenViolation=true and leave numeric fields at defaults if violated):\n" +
                 "1. No teleporting, flying infinitely, or instant-win shortcuts.\n" +
@@ -40,7 +41,7 @@ namespace SnowglobeAscent
                 "  \"playerScale\": 1.0,          // [0.55 to 1.45]\n" +
                 "  \"moveSpeedMult\": 1.0,        // [0.55 to 1.75]\n" +
                 "  \"jumpMult\": 1.0,             // [0.75 to 1.55]\n" +
-                "  \"extraAirJumps\": 0,          // [0 to 4] (1=double, 2=triple, 3=quad, 4=penta; 3-4 ONLY for 6+ Coins!)\n" +
+                "  \"extraAirJumps\": 0,          // [0 to 4] (1=double [1+c], 2=triple [3+c], 3=quad [10+c], 4=penta [15+c])\n" +
                 "  \"gravityMult\": 1.0,          // [0.38 to 1.60]\n" +
                 "  \"dashEnabled\": true,         // false = dash disabled curse\n" +
                 "  \"dashPowerMult\": 1.0,        // [0.60 to 1.65]\n" +
@@ -61,9 +62,10 @@ namespace SnowglobeAscent
         public static string BuildUserMessage(string playerRequest, SessionContext ctx)
         {
             string tier = ctx.coinsBet <= 0 ? "0 Coins (Pauper - tiny blessing, harsh curse)" :
-                          ctx.coinsBet <= 2 ? $"{ctx.coinsBet} Coins (Bronze - modest blessing)" :
-                          ctx.coinsBet <= 5 ? $"{ctx.coinsBet} Coins (Silver - strong blessing)" :
-                                              $"{ctx.coinsBet} Coins (Golden Sovereign - mythic blessing, light curse)";
+                          ctx.coinsBet <= 2 ? $"{ctx.coinsBet} Coins (Bronze - Shrink/Normal/Double Jump)" :
+                          ctx.coinsBet <= 9 ? $"{ctx.coinsBet} Coins (Silver - Strong / Triple Jump)" :
+                          ctx.coinsBet <= 14 ? $"{ctx.coinsBet} Coins (Gold - Quad Jump 4x / Mythic)" :
+                                               $"{ctx.coinsBet} Coins (Diamond Sovereign - Penta Jump 5x / Max)";
             return $"Altar: {ctx.altarName} | Coins Wagered: {tier} | Crystals: {ctx.crystalsCollected}/{ctx.totalCrystals} | Deaths: {ctx.deathCount} | Previous Pact: {ctx.lastPactName}\n" +
                    $"Player Wish: \"{playerRequest}\"";
         }
