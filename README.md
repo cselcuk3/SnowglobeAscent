@@ -116,7 +116,7 @@ All 33 files are located in `Assets/_Project/Audio/` and mastered to **WAV · 48
 
 ## 8. Credits & Licences
 
-* **Own Recordings (5 original recordings → 5 WAVs):** Recorded and mastered by `[Your Full Name]` (`cselcuk3`) for academic coursework (Original / CC0).
+* **Own Recordings (5 original recordings → 5 WAVs):** Recorded and mastered by `[Cuma Selçuk Kulaksız]` (`cselcuk3`) for academic coursework (Original / CC0).
   * `sfx_wind_gust_01.wav` (glass bottle wind gust burst)
   * `foley_player_footstep_01.wav` & `foley_player_footstep_02.wav` (snow footsteps)
   * `sfx_coin_pickup_01.wav` (Turkish tea glass clink)
