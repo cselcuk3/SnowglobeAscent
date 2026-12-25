@@ -1,5 +1,6 @@
-// Written with Antigravity (Gemini); reviewed/edited for Snowglobe Ascent: Event-driven AudioManager with 16 cleanly named Inspector AudioClip slots (ready for ElevenLabs swaps) and dynamic blizzard-reactive ambient wind loop (G6).
+// Written with Antigravity (Gemini); reviewed/edited for Snowglobe Ascent: Full Audio Design AudioManager with Unity AudioMixer routing (Music, SFX, Foley, Ambience, UI), dynamic snapshots (Normal/ModalDuck/LowHealth), 3D Mono spatialized pool, Music bed, Low-Health game-state loop, and variation support.
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace SnowglobeAscent
 {
@@ -7,10 +8,24 @@ namespace SnowglobeAscent
     {
         public static AudioManager Instance { get; private set; }
 
-        [Header("Ambient Loop (Drop ElevenLabs Loop Here)")]
+        [Header("Audio Mixer & Groups (100% Routed)")]
+        public AudioMixer mainMixer;
+        public AudioMixerGroup musicGroup;
+        public AudioMixerGroup ambienceGroup;
+        public AudioMixerGroup foleyGroup;
+        public AudioMixerGroup sfxGroup;
+        public AudioMixerGroup uiGroup;
+
+        [Header("Audio Mixer Snapshots (Dynamic Ducking)")]
+        public AudioMixerSnapshot snapshotNormal;
+        public AudioMixerSnapshot snapshotModalDuck;
+        public AudioMixerSnapshot snapshotLowHealth;
+
+        [Header("2D Stereo Music & Ambience Beds")]
+        public AudioClip musicSnowglobeTheme;
         public AudioClip ambientWinterWindLoop;
 
-        [Header("Player Movement SFX")]
+        [Header("3D Mono Player Movement & Foley")]
         public AudioClip sfxJump;
         public AudioClip sfxAirJump;
         public AudioClip sfxDash;
@@ -18,31 +33,47 @@ namespace SnowglobeAscent
         public AudioClip sfxJumpPad;
         public AudioClip sfxPlayerDamage;
 
-        [Header("Progression & World SFX")]
+        [Header("3D Mono World & Progression SFX")]
         public AudioClip sfxCrystalPickup;
         public AudioClip sfxCoinPickup;
         public AudioClip sfxCheckpoint;
         public AudioClip sfxRespawn;
         public AudioClip sfxPortalUnlock;
-        public AudioClip sfxVictoryEscape;
 
-        [Header("AI Altar & Snowglobe SFX")]
+        [Header("2D Stereo Game State, AI Altar & Victory")]
+        public AudioClip sfxGameStateLowHealth;
         public AudioClip sfxAltarOpen;
         public AudioClip sfxPactAccepted;
         public AudioClip sfxPactRejected;
         public AudioClip sfxGlobeShake;
+        public AudioClip sfxVictoryEscape;
 
-        [Header("UI SFX")]
+        [Header("2D Stereo UI SFX")]
         public AudioClip sfxUiClick;
+        public AudioClip sfxUiPauseToggle;
 
         [Header("Volume Mix")]
-        [Range(0f, 1f)] public float masterVolume = 0.85f;
-        [Range(0f, 1f)] public float baseAmbientVolume = 0.28f;
-        [Range(0f, 1f)] public float sfxVolume = 0.78f;
+        [Range(0f, 1f)] public float masterVolume = 0.90f;
+        [Range(0f, 1f)] public float baseMusicVolume = 0.34f;
+        [Range(0f, 1f)] public float baseAmbientVolume = 0.32f;
+        [Range(0f, 1f)] public float sfxVolume = 0.85f;
+        [Range(0f, 1f)] public float uiVolume = 0.70f;
 
+        private const int PoolSize3D = 8;
+
+        private AudioSource _musicSource;
         private AudioSource _ambientSource;
-        private AudioSource _sfxSource;
+        private AudioSource _lowHealthSource;
+        private AudioSource _sfx2DSource;
+        private AudioSource _uiSource;
+        private AudioSource[] _pool3D;
+        private int _poolIndex;
+
         private PlayerController _player;
+        private PlayerHealth _playerHealth;
+        private int _airJumpStreak;
+        private bool _isLowHealth;
+        private GameState _lastGameState = GameState.MainMenu;
 
         private void Awake()
         {
@@ -53,27 +84,77 @@ namespace SnowglobeAscent
             }
             Instance = this;
 
-            _ambientSource = gameObject.AddComponent<AudioSource>();
-            _ambientSource.loop = true;
-            _ambientSource.playOnAwake = false;
-            _ambientSource.spatialBlend = 0f;
+            _musicSource = CreateRoutedSource("MusicSource_2D", musicGroup, true, 0f);
+            _ambientSource = CreateRoutedSource("AmbienceSource_2D", ambienceGroup, true, 0f);
+            _lowHealthSource = CreateRoutedSource("LowHealthSource_2D", sfxGroup, true, 0f);
+            _sfx2DSource = CreateRoutedSource("SFX2DSource", sfxGroup, false, 0f);
+            _uiSource = CreateRoutedSource("UISource_2D", uiGroup, false, 0f);
 
-            _sfxSource = gameObject.AddComponent<AudioSource>();
-            _sfxSource.loop = false;
-            _sfxSource.playOnAwake = false;
-            _sfxSource.spatialBlend = 0f;
+            _pool3D = new AudioSource[PoolSize3D];
+            for (int i = 0; i < PoolSize3D; i++)
+            {
+                AudioSource src = CreateRoutedSource($"SFX3D_Pool_{i}", sfxGroup, false, 1f);
+                src.rolloffMode = AudioRolloffMode.Logarithmic;
+                src.minDistance = 2.0f;
+                src.maxDistance = 30.0f;
+                src.dopplerLevel = 0.15f;
+                _pool3D[i] = src;
+            }
+        }
+
+        private AudioSource CreateRoutedSource(string childName, AudioMixerGroup group, bool loop, float spatialBlend)
+        {
+            GameObject child = new GameObject(childName);
+            child.transform.SetParent(transform, false);
+            AudioSource src = child.AddComponent<AudioSource>();
+            src.loop = loop;
+            src.playOnAwake = false;
+            src.spatialBlend = spatialBlend;
+            src.outputAudioMixerGroup = group;
+            return src;
+        }
+
+        public void ConfigureMixer(
+            AudioMixer mixer,
+            AudioMixerGroup music, AudioMixerGroup ambience, AudioMixerGroup foley,
+            AudioMixerGroup sfx, AudioMixerGroup ui,
+            AudioMixerSnapshot normalSnap, AudioMixerSnapshot modalDuckSnap, AudioMixerSnapshot lowHealthSnap)
+        {
+            mainMixer = mixer;
+            musicGroup = music;
+            ambienceGroup = ambience;
+            foleyGroup = foley;
+            sfxGroup = sfx;
+            uiGroup = ui;
+            snapshotNormal = normalSnap;
+            snapshotModalDuck = modalDuckSnap;
+            snapshotLowHealth = lowHealthSnap;
         }
 
         private void Start()
         {
-            if (ambientWinterWindLoop != null)
+            if (musicSnowglobeTheme != null && _musicSource != null)
+            {
+                _musicSource.clip = musicSnowglobeTheme;
+                _musicSource.volume = baseMusicVolume * masterVolume;
+                _musicSource.Play();
+            }
+
+            if (ambientWinterWindLoop != null && _ambientSource != null)
             {
                 _ambientSource.clip = ambientWinterWindLoop;
                 _ambientSource.volume = baseAmbientVolume * masterVolume;
                 _ambientSource.Play();
             }
 
+            if (sfxGameStateLowHealth != null && _lowHealthSource != null)
+            {
+                _lowHealthSource.clip = sfxGameStateLowHealth;
+                _lowHealthSource.volume = 0f;
+            }
+
             BindEvents();
+            ApplyMixerSnapshot(GameManager.Instance != null ? GameManager.Instance.CurrentState : GameState.MainMenu);
         }
 
         private void OnDestroy()
@@ -86,10 +167,29 @@ namespace SnowglobeAscent
             if (_ambientSource != null && _ambientSource.isPlaying)
             {
                 float stormFactor = Mathf.Clamp01((Mathf.Abs(WorldModifiers.WindForceMult) - 0.8f) * 0.45f + WorldModifiers.FogDensity * 14f);
-                float targetVol = Mathf.Lerp(baseAmbientVolume, baseAmbientVolume * 2.2f, stormFactor) * masterVolume;
-                float targetPitch = Mathf.Lerp(0.95f, 1.28f, stormFactor);
+                float targetVol = Mathf.Lerp(baseAmbientVolume, baseAmbientVolume * 2.1f, stormFactor) * masterVolume;
+                float targetPitch = Mathf.Lerp(0.95f, 1.26f, stormFactor);
                 _ambientSource.volume = Mathf.Lerp(_ambientSource.volume, targetVol, Time.unscaledDeltaTime * 2.5f);
                 _ambientSource.pitch = Mathf.Lerp(_ambientSource.pitch, targetPitch, Time.unscaledDeltaTime * 2.5f);
+            }
+
+            // Smooth Game State Low-Health heartbeat pulse volume
+            if (_lowHealthSource != null && sfxGameStateLowHealth != null)
+            {
+                bool shouldPlay = _isLowHealth && (GameManager.Instance == null || GameManager.Instance.CurrentState == GameState.Playing);
+                if (shouldPlay && !_lowHealthSource.isPlaying)
+                {
+                    _lowHealthSource.clip = sfxGameStateLowHealth;
+                    _lowHealthSource.Play();
+                }
+
+                float targetLowVol = shouldPlay ? (0.62f * sfxVolume * masterVolume) : 0f;
+                _lowHealthSource.volume = Mathf.Lerp(_lowHealthSource.volume, targetLowVol, Time.unscaledDeltaTime * 4f);
+
+                if (!shouldPlay && _lowHealthSource.isPlaying && _lowHealthSource.volume < 0.01f)
+                {
+                    _lowHealthSource.Stop();
+                }
             }
         }
 
@@ -102,10 +202,12 @@ namespace SnowglobeAscent
                 _player.OnAirJump += HandleAirJump;
                 _player.OnDash += HandleDash;
                 _player.OnLand += HandleLand;
+                _playerHealth = _player.GetComponent<PlayerHealth>();
             }
 
             JumpPad.OnAnyJumpPadTriggered += HandleJumpPad;
             PlayerHealth.OnAnyPlayerDamaged += HandlePlayerDamage;
+            PlayerHealth.OnAnyHealthChanged += HandleHealthChanged;
             FrostCrystal.OnAnyCrystalCollected += HandleCrystal;
             FrostCoin.OnAnyCoinCollected += HandleCoin;
             SummitPortal.OnPortalActivated += HandlePortalUnlock;
@@ -113,6 +215,11 @@ namespace SnowglobeAscent
             AltarInteraction.OnAltarOpened += HandleAltarOpen;
             GameUIManager.OnUIButtonClicked += HandleUiClick;
             AltarUI.OnAltarButtonClicked += HandleUiClick;
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
+            }
 
             if (CheckpointSystem.Instance != null)
             {
@@ -140,6 +247,7 @@ namespace SnowglobeAscent
 
             JumpPad.OnAnyJumpPadTriggered -= HandleJumpPad;
             PlayerHealth.OnAnyPlayerDamaged -= HandlePlayerDamage;
+            PlayerHealth.OnAnyHealthChanged -= HandleHealthChanged;
             FrostCrystal.OnAnyCrystalCollected -= HandleCrystal;
             FrostCoin.OnAnyCoinCollected -= HandleCoin;
             SummitPortal.OnPortalActivated -= HandlePortalUnlock;
@@ -147,6 +255,11 @@ namespace SnowglobeAscent
             AltarInteraction.OnAltarOpened -= HandleAltarOpen;
             GameUIManager.OnUIButtonClicked -= HandleUiClick;
             AltarUI.OnAltarButtonClicked -= HandleUiClick;
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
+            }
 
             if (CheckpointSystem.Instance != null)
             {
@@ -164,14 +277,33 @@ namespace SnowglobeAscent
 
         public void PlayOneShot(AudioClip clip, float volumeScale = 1f, float pitchJitter = 0.04f)
         {
-            if (clip == null || _sfxSource == null) return;
-            _sfxSource.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
-            _sfxSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * volumeScale));
+            if (clip == null || _sfx2DSource == null) return;
+            _sfx2DSource.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+            _sfx2DSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * volumeScale));
+        }
+
+        public void PlayUI(AudioClip clip, float volumeScale = 0.75f, float pitchJitter = 0.04f)
+        {
+            if (clip == null || _uiSource == null) return;
+            _uiSource.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+            _uiSource.PlayOneShot(clip, Mathf.Clamp01(uiVolume * masterVolume * volumeScale));
+        }
+
+        public void PlayOneShot3D(AudioClip clip, Vector3 worldPosition, AudioMixerGroup overrideGroup = null, float volumeScale = 1f, float pitchBase = 1f, float pitchJitter = 0.05f)
+        {
+            if (clip == null || _pool3D == null || _pool3D.Length == 0) return;
+            AudioSource src = _pool3D[_poolIndex];
+            _poolIndex = (_poolIndex + 1) % _pool3D.Length;
+
+            src.transform.position = worldPosition;
+            src.outputAudioMixerGroup = overrideGroup != null ? overrideGroup : sfxGroup;
+            src.pitch = Mathf.Clamp(pitchBase + Random.Range(-pitchJitter, pitchJitter), 0.5f, 2.2f);
+            src.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * volumeScale));
         }
 
         public void PlayStarPop(int starIndex)
         {
-            if (_sfxSource == null) return;
+            if (_sfx2DSource == null) return;
             AudioClip clip = (starIndex >= 4 && sfxCrystalPickup != null)
                 ? sfxCrystalPickup
                 : (sfxCoinPickup != null ? sfxCoinPickup : sfxCrystalPickup);
@@ -179,26 +311,80 @@ namespace SnowglobeAscent
 
             float[] pentatonicPitches = { 0.94f, 1.06f, 1.18f, 1.33f, 1.50f };
             float pitch = pentatonicPitches[Mathf.Clamp(starIndex, 0, pentatonicPitches.Length - 1)];
-            _sfxSource.pitch = pitch;
-            _sfxSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * 0.95f));
+            _sfx2DSource.pitch = pitch;
+            _sfx2DSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * masterVolume * 0.95f));
         }
 
-        private void HandleJump() => PlayOneShot(sfxJump, 0.75f, 0.06f);
-        private void HandleAirJump() => PlayOneShot(sfxAirJump, 0.85f, 0.05f);
-        private void HandleDash() => PlayOneShot(sfxDash, 0.85f, 0.06f);
-        private void HandleLand(float impact) => PlayOneShot(sfxLand, Mathf.Clamp(impact / 14f, 0.25f, 0.75f), 0.08f);
-        private void HandleJumpPad() => PlayOneShot(sfxJumpPad, 0.90f, 0.04f);
-        private void HandlePlayerDamage(float _) => PlayOneShot(sfxPlayerDamage != null ? sfxPlayerDamage : sfxPactRejected, 0.95f, 0.05f);
-        private void HandleCrystal(Vector3 _) => PlayOneShot(sfxCrystalPickup, 1.0f, 0.02f);
-        private void HandleCoin(Vector3 _) => PlayOneShot(sfxCoinPickup != null ? sfxCoinPickup : sfxCheckpoint, 0.80f, 0.06f);
-        private void HandleCheckpoint(string _) => PlayOneShot(sfxCheckpoint, 0.85f, 0.02f);
-        private void HandleRespawn() => PlayOneShot(sfxRespawn, 0.80f, 0.03f);
-        private void HandleAltarOpen(AltarInteraction _) => PlayOneShot(sfxAltarOpen, 0.85f, 0.02f);
+        private Vector3 PlayerPos => _player != null ? _player.transform.position : Vector3.zero;
+
+        private void HandleGameStateChanged(GameState newState)
+        {
+            if ((newState == GameState.Paused || _lastGameState == GameState.Paused) && sfxUiPauseToggle != null)
+            {
+                PlayUI(sfxUiPauseToggle, 0.80f, 0.03f);
+            }
+            _lastGameState = newState;
+            ApplyMixerSnapshot(newState);
+        }
+
+        private void HandleHealthChanged(float current, float max)
+        {
+            float norm = max > 0.01f ? current / max : 1f;
+            bool nowLow = norm > 0.01f && norm <= 0.51f;
+            if (nowLow != _isLowHealth)
+            {
+                _isLowHealth = nowLow;
+                ApplyMixerSnapshot(GameManager.Instance != null ? GameManager.Instance.CurrentState : GameState.Playing);
+            }
+        }
+
+        private void ApplyMixerSnapshot(GameState state)
+        {
+            if (state == GameState.Paused || state == GameState.AltarOpen)
+            {
+                snapshotModalDuck?.TransitionTo(0.28f);
+            }
+            else if (_isLowHealth && state == GameState.Playing)
+            {
+                snapshotLowHealth?.TransitionTo(0.35f);
+            }
+            else
+            {
+                snapshotNormal?.TransitionTo(0.35f);
+            }
+        }
+
+        private void HandleJump()
+        {
+            _airJumpStreak = 0;
+            PlayOneShot3D(sfxJump, PlayerPos, sfxGroup, 0.80f, 1.0f, 0.07f);
+        }
+
+        private void HandleAirJump()
+        {
+            _airJumpStreak++;
+            float pitchBoost = 1.0f + Mathf.Min(_airJumpStreak - 1, 4) * 0.11f;
+            PlayOneShot3D(sfxAirJump, PlayerPos, sfxGroup, 0.88f, pitchBoost, 0.03f);
+        }
+
+        private void HandleDash() => PlayOneShot3D(sfxDash, PlayerPos, foleyGroup != null ? foleyGroup : sfxGroup, 0.90f, 1.0f, 0.06f);
+        private void HandleLand(float impact)
+        {
+            _airJumpStreak = 0;
+            PlayOneShot3D(sfxLand, PlayerPos, foleyGroup != null ? foleyGroup : sfxGroup, Mathf.Clamp(impact / 13f, 0.28f, 0.85f), 1.0f, 0.09f);
+        }
+        private void HandleJumpPad() => PlayOneShot3D(sfxJumpPad, PlayerPos, sfxGroup, 0.92f, 1.0f, 0.04f);
+        private void HandlePlayerDamage(float _) => PlayOneShot3D(sfxPlayerDamage != null ? sfxPlayerDamage : sfxPactRejected, PlayerPos, sfxGroup, 0.95f, 1.0f, 0.05f);
+        private void HandleCrystal(Vector3 pos) => PlayOneShot3D(sfxCrystalPickup, pos, sfxGroup, 1.0f, 1.0f, 0.03f);
+        private void HandleCoin(Vector3 pos) => PlayOneShot3D(sfxCoinPickup != null ? sfxCoinPickup : sfxCheckpoint, pos, sfxGroup, 0.88f, 1.0f, 0.08f);
+        private void HandleCheckpoint(string _) => PlayOneShot3D(sfxCheckpoint, PlayerPos, sfxGroup, 0.88f, 1.0f, 0.02f);
+        private void HandleRespawn() => PlayOneShot3D(sfxRespawn, PlayerPos, sfxGroup, 0.82f, 1.0f, 0.03f);
+        private void HandleAltarOpen(AltarInteraction _) => PlayOneShot(sfxAltarOpen, 0.88f, 0.02f);
         private void HandlePactAccepted(PactPayload _) => PlayOneShot(sfxPactAccepted, 0.95f, 0.02f);
         private void HandlePactRejected(string _) => PlayOneShot(sfxPactRejected, 0.95f, 0.02f);
-        private void HandleGlobeShake() => PlayOneShot(sfxGlobeShake, 0.90f, 0.05f);
+        private void HandleGlobeShake() => PlayOneShot(sfxGlobeShake, 0.92f, 0.05f);
         private void HandlePortalUnlock() => PlayOneShot(sfxPortalUnlock, 1.0f, 0.01f);
         private void HandleVictory() => PlayOneShot(sfxVictoryEscape, 1.0f, 0.0f);
-        private void HandleUiClick() => PlayOneShot(sfxUiClick, 0.55f, 0.03f);
+        private void HandleUiClick() => PlayUI(sfxUiClick, 0.72f, 0.04f);
     }
 }
