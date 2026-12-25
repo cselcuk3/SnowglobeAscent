@@ -9876,7 +9876,7 @@ MonoBehaviour:
   pushStrength: 14.5
   upwardLift: 2.4
   warningSignalClip: {fileID: 8300000, guid: 05c48fa4b712d1a46a509e256fab03ff, type: 3}
-  activeGustClip: {fileID: 8300000, guid: 3589c6be01e29324fa952f3928e4dfe8, type: 3}
+  activeGustClip: {fileID: 8300000, guid: 787e114f99510a04891e146cf0e268a0, type: 3}
   sfxGroup: {fileID: 4041550708218765858, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   gustParticles: {fileID: 1015049698}
   warningBeaconRenderer: {fileID: 845168162}
@@ -11384,7 +11384,7 @@ MonoBehaviour:
   snapshotModalDuck: {fileID: 6814028011364355453, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   snapshotLowHealth: {fileID: -139373654843507698, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   musicSnowglobeTheme: {fileID: 8300000, guid: a62cce01f512f0545b94455379b5e260, type: 3}
-  ambientWinterWindLoop: {fileID: 8300000, guid: 63ba442d94d565148b062ca9076ac172, type: 3}
+  ambientWinterWindLoop: {fileID: 8300000, guid: e96f244f670ae7c4e888ae3ef6c83c27, type: 3}
   sfxJump: {fileID: 8300000, guid: a69c44ff62e5a4e42af7266a9c47157b, type: 3}
   sfxAirJump: {fileID: 8300000, guid: 06b5c68507d0d3a47ac08d5b4a105a39, type: 3}
   sfxDash: {fileID: 8300000, guid: ea208d273dfdaa54fb9127853ab78b68, type: 3}
@@ -11392,7 +11392,7 @@ MonoBehaviour:
   sfxJumpPad: {fileID: 8300000, guid: 7dd86a6aef8f4ad4da0175476125c2d5, type: 3}
   sfxPlayerDamage: {fileID: 8300000, guid: 0825724e03c14dd469ac720ce36234d3, type: 3}
   sfxCrystalPickup: {fileID: 8300000, guid: 981dbf4729fb20b4c87438746929681d, type: 3}
-  sfxCoinPickup: {fileID: 8300000, guid: 7379b438d5bcb3b46a457fd6e448a510, type: 3}
+  sfxCoinPickup: {fileID: 8300000, guid: 5c4bf60672ca6c14eb4e8cd228a4884c, type: 3}
   sfxCheckpoint: {fileID: 8300000, guid: 070e2882a681937409fae0526350bbb6, type: 3}
   sfxRespawn: {fileID: 8300000, guid: 431088d3f7475044bb90bf49f05b924c, type: 3}
   sfxPortalUnlock: {fileID: 8300000, guid: 3f8e6150be260384380cb240a9697860, type: 3}
@@ -11403,7 +11403,7 @@ MonoBehaviour:
   sfxGlobeShake: {fileID: 8300000, guid: 0544ca62e3d81e4489b91b50d6ed21a4, type: 3}
   sfxVictoryEscape: {fileID: 8300000, guid: c78e16ff4b70c894faf8f4be9a4675b6, type: 3}
   sfxUiClick: {fileID: 8300000, guid: 1c84fdcf24a9dfd4685e050e823a6d3d, type: 3}
-  sfxUiHover: {fileID: 0}
+  sfxUiHover: {fileID: 8300000, guid: c47833f9f84113f43be157191a210d94, type: 3}
   sfxUiPauseToggle: {fileID: 8300000, guid: 75e2c3cc39e19b748b001932ac550f9a, type: 3}
   masterVolume: 0.85
   baseMusicVolume: 0.34
@@ -47407,7 +47407,7 @@ MonoBehaviour:
   pushStrength: 14.5
   upwardLift: 2.4
   warningSignalClip: {fileID: 8300000, guid: 05c48fa4b712d1a46a509e256fab03ff, type: 3}
-  activeGustClip: {fileID: 8300000, guid: 3589c6be01e29324fa952f3928e4dfe8, type: 3}
+  activeGustClip: {fileID: 8300000, guid: 787e114f99510a04891e146cf0e268a0, type: 3}
   sfxGroup: {fileID: 4041550708218765858, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   gustParticles: {fileID: 1794937432}
   warningBeaconRenderer: {fileID: 1876511320}
@@ -53117,8 +53117,6 @@ MonoBehaviour:
   footstepClips:
   - {fileID: 8300000, guid: 3a44ce661f6b87140a05880d97a4326d, type: 3}
   - {fileID: 8300000, guid: 9d3a8e8bb871364479ac012123bd3fe3, type: 3}
-  - {fileID: 8300000, guid: c28cf4c47c43c4840a8e0a0a665b2886, type: 3}
-  - {fileID: 8300000, guid: ac1419ba9ae66a7489f3e7bbf339fa89, type: 3}
   baseStepDistance: 1.65
   baseFootstepVolume: 0.68
   pitchVariance: 0.09
