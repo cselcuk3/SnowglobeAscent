@@ -54,11 +54,12 @@ namespace SnowglobeAscent
         public AudioClip sfxUiPauseToggle;
 
         [Header("Volume Mix")]
-        [Range(0f, 1f)] public float masterVolume = 0.90f;
-        [Range(0f, 1f)] public float baseMusicVolume = 0.34f;
-        [Range(0f, 1f)] public float baseAmbientVolume = 0.32f;
-        [Range(0f, 1f)] public float sfxVolume = 0.85f;
-        [Range(0f, 1f)] public float uiVolume = 0.70f;
+        [Range(0f, 1f)] public float masterVolume = 0.92f;
+        [Range(0f, 1f)] public float baseMusicVolume = 0.36f;
+        [Range(0f, 1f)] public float gameplayMusicVolume = 0.13f;
+        [Range(0f, 1f)] public float baseAmbientVolume = 0.26f;
+        [Range(0f, 1f)] public float sfxVolume = 0.95f;
+        [Range(0f, 1f)] public float uiVolume = 0.78f;
 
         private const int PoolSize3D = 8;
 
@@ -96,9 +97,10 @@ namespace SnowglobeAscent
             {
                 AudioSource src = CreateRoutedSource($"SFX3D_Pool_{i}", sfxGroup, false, 1f);
                 src.rolloffMode = AudioRolloffMode.Logarithmic;
-                src.minDistance = 2.0f;
-                src.maxDistance = 30.0f;
-                src.dopplerLevel = 0.15f;
+                // 3rd-person camera sits ~7-9m behind the player, so minDistance=9m preserves full loudness at player while still spatializing 3D!
+                src.minDistance = 9.0f;
+                src.maxDistance = 42.0f;
+                src.dopplerLevel = 0.10f;
                 _pool3D[i] = src;
             }
         }
@@ -166,29 +168,38 @@ namespace SnowglobeAscent
 
         private void Update()
         {
+            GameState currentState = GameManager.Instance != null ? GameManager.Instance.CurrentState : GameState.MainMenu;
+            bool isPlaying = currentState == GameState.Playing;
+
+            // Main Menu: full cozy music box; Active Gameplay: smoothly duck music box softly so ambience & 3D SFX shine!
+            if (_musicSource != null && _musicSource.isPlaying)
+            {
+                float targetMusicVol = (currentState == GameState.MainMenu
+                    ? baseMusicVolume
+                    : (currentState == GameState.Victory ? baseMusicVolume * 0.78f : gameplayMusicVolume)) * masterVolume;
+                _musicSource.volume = Mathf.Lerp(_musicSource.volume, targetMusicVol, Time.unscaledDeltaTime * 2.2f);
+            }
+
+            // Quiet peaceful winter snowfall ambience fades in ONLY during Gameplay (silent on Main Menu!)
             if (_ambientSource != null && ambientWinterWindLoop != null)
             {
-                bool isPlaying = GameManager.Instance == null || GameManager.Instance.CurrentState == GameState.Playing;
-                float blizzardCurse = Mathf.Clamp01(
-                    Mathf.Max(0f, Mathf.Abs(WorldModifiers.WindForceMult) - 1.15f) * 0.75f +
-                    Mathf.Max(0f, WorldModifiers.FogDensity - 0.015f) * 35f);
-                float altitudeWind = (_player != null && isPlaying)
-                    ? Mathf.InverseLerp(15f, 28f, _player.transform.position.y) * 0.70f
-                    : 0f;
-                float windActivity = isPlaying ? Mathf.Clamp01(Mathf.Max(blizzardCurse, altitudeWind)) : 0f;
-
-                if (windActivity > 0.02f && !_ambientSource.isPlaying)
+                if (isPlaying && !_ambientSource.isPlaying)
                 {
                     _ambientSource.clip = ambientWinterWindLoop;
                     _ambientSource.Play();
                 }
 
-                float targetVol = windActivity * baseAmbientVolume * 1.45f * masterVolume;
-                float targetPitch = Mathf.Lerp(0.95f, 1.24f, windActivity);
+                float stormBoost = Mathf.Clamp01(
+                    Mathf.Max(0f, Mathf.Abs(WorldModifiers.WindForceMult) - 1.15f) * 0.65f +
+                    Mathf.Max(0f, WorldModifiers.FogDensity - 0.015f) * 30f);
+                float targetVol = isPlaying
+                    ? Mathf.Lerp(baseAmbientVolume, baseAmbientVolume * 1.85f, stormBoost) * masterVolume
+                    : 0f;
+                float targetPitch = Mathf.Lerp(0.98f, 1.18f, stormBoost);
                 _ambientSource.volume = Mathf.Lerp(_ambientSource.volume, targetVol, Time.unscaledDeltaTime * 2.5f);
                 _ambientSource.pitch = Mathf.Lerp(_ambientSource.pitch, targetPitch, Time.unscaledDeltaTime * 2.5f);
 
-                if (windActivity <= 0.02f && _ambientSource.isPlaying && _ambientSource.volume < 0.005f)
+                if (!isPlaying && _ambientSource.isPlaying && _ambientSource.volume < 0.005f)
                 {
                     _ambientSource.Stop();
                 }
@@ -402,9 +413,9 @@ namespace SnowglobeAscent
         private void HandleJumpPad() => PlayOneShot3D(sfxJumpPad, PlayerPos, sfxGroup, 0.92f, 1.0f, 0.04f);
         private void HandlePlayerDamage(float _) => PlayOneShot3D(sfxPlayerDamage != null ? sfxPlayerDamage : sfxPactRejected, PlayerPos, sfxGroup, 0.95f, 1.0f, 0.05f);
         private void HandleCrystal(Vector3 pos) => PlayOneShot3D(sfxCrystalPickup, pos, sfxGroup, 1.0f, 1.0f, 0.03f);
-        private void HandleCoin(Vector3 pos) => PlayOneShot3D(sfxCoinPickup != null ? sfxCoinPickup : sfxCheckpoint, pos, sfxGroup, 0.88f, 1.0f, 0.08f);
-        private void HandleCheckpoint(string _) => PlayOneShot3D(sfxCheckpoint, PlayerPos, sfxGroup, 0.88f, 1.0f, 0.02f);
-        private void HandleRespawn() => PlayOneShot3D(sfxRespawn, PlayerPos, sfxGroup, 0.82f, 1.0f, 0.03f);
+        private void HandleCoin(Vector3 pos) => PlayOneShot3D(sfxCoinPickup != null ? sfxCoinPickup : sfxCheckpoint, pos, sfxGroup, 1.0f, 1.0f, 0.06f);
+        private void HandleCheckpoint(string _) => PlayOneShot3D(sfxCheckpoint, PlayerPos, sfxGroup, 1.0f, 1.0f, 0.02f);
+        private void HandleRespawn() => PlayOneShot3D(sfxRespawn, PlayerPos, sfxGroup, 0.96f, 1.0f, 0.03f);
         private void HandleAltarOpen(AltarInteraction _) => PlayOneShot(sfxAltarOpen, 0.88f, 0.02f);
         private void HandlePactAccepted(PactPayload _) => PlayOneShot(sfxPactAccepted, 0.95f, 0.02f);
         private void HandlePactRejected(string _) => PlayOneShot(sfxPactRejected, 0.95f, 0.02f);

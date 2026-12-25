@@ -64,8 +64,8 @@ namespace SnowglobeAscent
             _source3D.playOnAwake = false;
             _source3D.spatialBlend = 1.0f; // Strict 3D Mono!
             _source3D.rolloffMode = AudioRolloffMode.Logarithmic;
-            _source3D.minDistance = 2.0f;
-            _source3D.maxDistance = 24.0f;
+            _source3D.minDistance = 7.5f;
+            _source3D.maxDistance = 30.0f;
             if (sfxGroup != null) _source3D.outputAudioMixerGroup = sfxGroup;
         }
 

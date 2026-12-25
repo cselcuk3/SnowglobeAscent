@@ -58,8 +58,8 @@ namespace SnowglobeAscent
             src.playOnAwake = false;
             src.spatialBlend = 1.0f;
             src.rolloffMode = AudioRolloffMode.Logarithmic;
-            src.minDistance = 1.5f;
-            src.maxDistance = 18.0f;
+            src.minDistance = 8.5f;
+            src.maxDistance = 28.0f;
             src.outputAudioMixerGroup = group;
             return src;
         }

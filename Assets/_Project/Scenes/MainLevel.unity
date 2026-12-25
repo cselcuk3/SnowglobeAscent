@@ -9780,8 +9780,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 2
-  MaxDistance: 24
+  MinDistance: 7.5
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -11384,7 +11384,7 @@ MonoBehaviour:
   snapshotModalDuck: {fileID: 6814028011364355453, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   snapshotLowHealth: {fileID: -139373654843507698, guid: 3e292654284b7f144abf80fcec5a4e02, type: 2}
   musicSnowglobeTheme: {fileID: 8300000, guid: a62cce01f512f0545b94455379b5e260, type: 3}
-  ambientWinterWindLoop: {fileID: 8300000, guid: e96f244f670ae7c4e888ae3ef6c83c27, type: 3}
+  ambientWinterWindLoop: {fileID: 8300000, guid: fb4fbd43c48aca14bb3a30c1a713e213, type: 3}
   sfxJump: {fileID: 8300000, guid: a69c44ff62e5a4e42af7266a9c47157b, type: 3}
   sfxAirJump: {fileID: 8300000, guid: 06b5c68507d0d3a47ac08d5b4a105a39, type: 3}
   sfxDash: {fileID: 8300000, guid: ea208d273dfdaa54fb9127853ab78b68, type: 3}
@@ -11405,11 +11405,12 @@ MonoBehaviour:
   sfxUiClick: {fileID: 8300000, guid: 9dc9ed1e8dac52243954de7793de9b00, type: 3}
   sfxUiHover: {fileID: 8300000, guid: c47833f9f84113f43be157191a210d94, type: 3}
   sfxUiPauseToggle: {fileID: 8300000, guid: 75e2c3cc39e19b748b001932ac550f9a, type: 3}
-  masterVolume: 0.85
-  baseMusicVolume: 0.34
-  baseAmbientVolume: 0.28
-  sfxVolume: 0.78
-  uiVolume: 0.7
+  masterVolume: 0.92
+  baseMusicVolume: 0.36
+  gameplayMusicVolume: 0.13
+  baseAmbientVolume: 0.26
+  sfxVolume: 0.95
+  uiVolume: 0.78
 --- !u!1 &473258558
 GameObject:
   m_ObjectHideFlags: 0
@@ -34641,7 +34642,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: aee3ed5e8a5bc364c81aaa82f83a3c78, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -34671,7 +34672,7 @@ ParticleSystemRenderer:
   m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
-  m_LengthScale: 5.5
+  m_LengthScale: 6.5
   m_SortingFudge: 0
   m_NormalDirection: 1
   m_ShadowBias: 0
@@ -47311,8 +47312,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 2
-  MaxDistance: 24
+  MinDistance: 7.5
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -64152,7 +64153,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: aee3ed5e8a5bc364c81aaa82f83a3c78, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -64182,7 +64183,7 @@ ParticleSystemRenderer:
   m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
-  m_LengthScale: 5.5
+  m_LengthScale: 6.5
   m_SortingFudge: 0
   m_NormalDirection: 1
   m_ShadowBias: 0
