@@ -11402,7 +11402,7 @@ MonoBehaviour:
   sfxPactRejected: {fileID: 8300000, guid: 933f90cdb15ed1444ac926f3320ddbf6, type: 3}
   sfxGlobeShake: {fileID: 8300000, guid: 0544ca62e3d81e4489b91b50d6ed21a4, type: 3}
   sfxVictoryEscape: {fileID: 8300000, guid: c78e16ff4b70c894faf8f4be9a4675b6, type: 3}
-  sfxUiClick: {fileID: 8300000, guid: 1c84fdcf24a9dfd4685e050e823a6d3d, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: 9dc9ed1e8dac52243954de7793de9b00, type: 3}
   sfxUiHover: {fileID: 8300000, guid: c47833f9f84113f43be157191a210d94, type: 3}
   sfxUiPauseToggle: {fileID: 8300000, guid: 75e2c3cc39e19b748b001932ac550f9a, type: 3}
   masterVolume: 0.85
