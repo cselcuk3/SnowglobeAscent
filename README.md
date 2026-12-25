@@ -8,7 +8,7 @@ Trapped inside a living winter snowglobe, you ascend icy parkour islands, wager 
 
 | Name | Student No | GitHub | Role |
 |---|---|---|---|
-| [Your Full Name] | [Your Student Number] | cselcuk3 | Solo Developer — Sound Design, Own Recordings, Unity Audio Integration, Mixing, Level & Gameplay |
+| [Cuma Selçuk Kulaksız] | [240404050] | cselcuk3 | Solo Developer — Sound Design, Own Recordings, Unity Audio Integration, Mixing, Level & Gameplay |
 
 *(Solo project — instructor approved)*
 
