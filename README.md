@@ -2,6 +2,8 @@
 
 Trapped inside a living winter snowglobe, you ascend icy parkour islands, wager finite Frost Coins with a glass-shrine spirit, and listen closely to environmental audio cues to gather 3 Frost Crystals and escape through the Summit Portal.
 
+* **Gameplay & Audio Showcase Video (2m 50s):** [`Snowglobe_Ascent_Audio_Design.mp4`](./Snowglobe_Ascent_Audio_Design.mp4) *(1080p HD · 48 kHz Stereo Audio)*
+
 ---
 
 ## Team
