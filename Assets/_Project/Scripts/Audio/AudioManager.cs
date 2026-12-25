@@ -144,8 +144,9 @@ namespace SnowglobeAscent
             if (ambientWinterWindLoop != null && _ambientSource != null)
             {
                 _ambientSource.clip = ambientWinterWindLoop;
-                _ambientSource.volume = baseAmbientVolume * masterVolume;
-                _ambientSource.Play();
+                _ambientSource.volume = 0f;
+                // Do not play at game start — only music box plays on startup;
+                // cold wind fades in smoothly at high tower altitude or during blizzard curses.
             }
 
             if (sfxGameStateLowHealth != null && _lowHealthSource != null)
@@ -165,13 +166,32 @@ namespace SnowglobeAscent
 
         private void Update()
         {
-            if (_ambientSource != null && _ambientSource.isPlaying)
+            if (_ambientSource != null && ambientWinterWindLoop != null)
             {
-                float stormFactor = Mathf.Clamp01((Mathf.Abs(WorldModifiers.WindForceMult) - 0.8f) * 0.45f + WorldModifiers.FogDensity * 14f);
-                float targetVol = Mathf.Lerp(baseAmbientVolume, baseAmbientVolume * 2.1f, stormFactor) * masterVolume;
-                float targetPitch = Mathf.Lerp(0.95f, 1.26f, stormFactor);
+                bool isPlaying = GameManager.Instance == null || GameManager.Instance.CurrentState == GameState.Playing;
+                float blizzardCurse = Mathf.Clamp01(
+                    Mathf.Max(0f, Mathf.Abs(WorldModifiers.WindForceMult) - 1.15f) * 0.75f +
+                    Mathf.Max(0f, WorldModifiers.FogDensity - 0.015f) * 35f);
+                float altitudeWind = (_player != null && isPlaying)
+                    ? Mathf.InverseLerp(15f, 28f, _player.transform.position.y) * 0.70f
+                    : 0f;
+                float windActivity = isPlaying ? Mathf.Clamp01(Mathf.Max(blizzardCurse, altitudeWind)) : 0f;
+
+                if (windActivity > 0.02f && !_ambientSource.isPlaying)
+                {
+                    _ambientSource.clip = ambientWinterWindLoop;
+                    _ambientSource.Play();
+                }
+
+                float targetVol = windActivity * baseAmbientVolume * 1.45f * masterVolume;
+                float targetPitch = Mathf.Lerp(0.95f, 1.24f, windActivity);
                 _ambientSource.volume = Mathf.Lerp(_ambientSource.volume, targetVol, Time.unscaledDeltaTime * 2.5f);
                 _ambientSource.pitch = Mathf.Lerp(_ambientSource.pitch, targetPitch, Time.unscaledDeltaTime * 2.5f);
+
+                if (windActivity <= 0.02f && _ambientSource.isPlaying && _ambientSource.volume < 0.005f)
+                {
+                    _ambientSource.Stop();
+                }
             }
 
             // Smooth Game State Low-Health heartbeat pulse volume
