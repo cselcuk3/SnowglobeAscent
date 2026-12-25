@@ -50,6 +50,7 @@ namespace SnowglobeAscent
 
         [Header("2D Stereo UI SFX")]
         public AudioClip sfxUiClick;
+        public AudioClip sfxUiHover;
         public AudioClip sfxUiPauseToggle;
 
         [Header("Volume Mix")]
@@ -287,6 +288,11 @@ namespace SnowglobeAscent
             if (clip == null || _uiSource == null) return;
             _uiSource.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
             _uiSource.PlayOneShot(clip, Mathf.Clamp01(uiVolume * masterVolume * volumeScale));
+        }
+
+        public void PlayUiHover()
+        {
+            PlayUI(sfxUiHover, 0.52f, 0.05f);
         }
 
         public void PlayOneShot3D(AudioClip clip, Vector3 worldPosition, AudioMixerGroup overrideGroup = null, float volumeScale = 1f, float pitchBase = 1f, float pitchJitter = 0.05f)
